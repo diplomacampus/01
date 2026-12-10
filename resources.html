@@ -999,12 +999,19 @@
             .map((item) => {
               const isSaved = savedResources.includes(item.id);
               const docUrl = item.url || item.downloadUrl || "#";
+              const encodedShareTitle = encodeURIComponent(
+                item.title || "Study material",
+              );
+              const encodedShareUrl = encodeURIComponent(docUrl);
               return `
                     <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between hover:border-sky-500/50 hover:shadow-xl hover:shadow-sky-500/10 transition-all relative group">
                         <div>
                             <div class="flex items-center justify-between mb-3">
                                 ${getCategoryBadge(item.type)}
                                 <div class="flex items-center gap-1.5">
+                                    <button type="button" class="dc-resource-share-btn w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-sky-950/50 flex items-center justify-center text-slate-400 hover:text-sky-500 text-xs transition" data-share-title="${encodedShareTitle}" data-share-url="${encodedShareUrl}" title="Share this resource" aria-label="Share this resource">
+                                        <i class="fa-solid fa-share-nodes"></i>
+                                    </button>
                                     <button onclick="window.toggleBookmark('${item.id}')" title="${isSaved ? "Remove from Saved Notes" : "Save note for quick access"}" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center justify-center text-xs transition">
                                         <i class="fa-solid fa-bookmark ${isSaved ? "text-rose-500" : "text-slate-400 hover:text-rose-400"}"></i>
                                     </button>
@@ -1055,6 +1062,29 @@
             })
             .join("");
         }
+
+        gridEl.addEventListener("click", (event) => {
+          if (!(event.target instanceof Element)) return;
+          const shareButton = event.target.closest(".dc-resource-share-btn");
+          if (!shareButton) return;
+
+          const title = decodeURIComponent(
+            shareButton.dataset.shareTitle || "Study material",
+          );
+          const resourceUrl = decodeURIComponent(
+            shareButton.dataset.shareUrl || "",
+          );
+          const shareUrl =
+            resourceUrl && resourceUrl !== "#"
+              ? new URL(resourceUrl, window.location.href).href
+              : window.location.href;
+
+          window.dcShare?.({
+            title,
+            text: `Check out ${title} on Diploma Campus.`,
+            url: shareUrl,
+          });
+        });
 
         // Global Bookmark Toggle Function
         window.toggleBookmark = function (id) {

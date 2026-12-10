@@ -30,6 +30,39 @@
     `;
     document.body.appendChild(likeBtn);
 
+    // ----- PAGE SHARE BUTTON (above the like button) -----
+    const shareBtn = document.createElement('button');
+    shareBtn.id = 'site-share-button';
+    shareBtn.className = 'fixed bottom-24 right-6 z-40 flex items-center justify-center w-10 h-10 rounded-full shadow-lg bg-white text-gray-600 border border-gray-200 hover:bg-sky-50 hover:text-sky-600 hover:border-sky-200 transition-all duration-200';
+    shareBtn.setAttribute('title', 'Share this page');
+    shareBtn.setAttribute('aria-label', 'Share this page');
+    shareBtn.innerHTML = '<i class="fa-solid fa-share-nodes"></i>';
+    document.body.appendChild(shareBtn);
+
+    shareBtn.addEventListener('click', async () => {
+        const shareData = {
+            title: document.title,
+            text: 'Check out this page on Diploma Campus.',
+            url: window.location.href
+        };
+
+        if (navigator.share) {
+            try {
+                await navigator.share(shareData);
+                return;
+            } catch (error) {
+                if (error?.name === 'AbortError') return;
+            }
+        }
+
+        try {
+            await navigator.clipboard.writeText(shareData.url);
+            alert('Link copied to your clipboard.');
+        } catch (error) {
+            window.prompt('Copy this link:', shareData.url);
+        }
+    });
+
     const heartIcon = likeBtn.querySelector('i');
     const countSpan = document.getElementById('site-like-count');
 
@@ -76,10 +109,10 @@
         }
     });
 
-    // ----- GO TO TOP BUTTON (above the like button) -----
+    // ----- GO TO TOP BUTTON (above the share and like buttons) -----
     const topBtn = document.createElement('button');
     topBtn.id = 'go-to-top-btn';
-    topBtn.className = 'fixed bottom-24 right-6 z-40 flex items-center justify-center w-10 h-10 rounded-full shadow-lg bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 transition-all duration-300 opacity-0 scale-90 pointer-events-none';
+    topBtn.className = 'fixed bottom-36 right-6 z-40 flex items-center justify-center w-10 h-10 rounded-full shadow-lg bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 transition-all duration-300 opacity-0 scale-90 pointer-events-none';
     topBtn.setAttribute('title', 'Go to top');
     topBtn.innerHTML = `<i class="fa-solid fa-chevron-up"></i>`;
     document.body.appendChild(topBtn);

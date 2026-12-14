@@ -1003,15 +1003,19 @@
                 item.title || "Study material",
               );
               const encodedShareUrl = encodeURIComponent(docUrl);
+              const encodedShareDetails = encodeURIComponent(
+                [
+                  `${item.type || "Study material"} • Semester ${item.semester || "N/A"}`,
+                  `Branch: ${item.branch || "Not specified"}`,
+                  `Subject: ${item.subject || "Not specified"}`,
+                ].join("\n"),
+              );
               return `
                     <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between hover:border-sky-500/50 hover:shadow-xl hover:shadow-sky-500/10 transition-all relative group">
                         <div>
                             <div class="flex items-center justify-between mb-3">
                                 ${getCategoryBadge(item.type)}
                                 <div class="flex items-center gap-1.5">
-                                    <button type="button" class="dc-resource-share-btn w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-sky-950/50 flex items-center justify-center text-slate-400 hover:text-sky-500 text-xs transition" data-share-title="${encodedShareTitle}" data-share-url="${encodedShareUrl}" title="Share this resource" aria-label="Share this resource">
-                                        <i class="fa-solid fa-share-nodes"></i>
-                                    </button>
                                     <button onclick="window.toggleBookmark('${item.id}')" title="${isSaved ? "Remove from Saved Notes" : "Save note for quick access"}" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center justify-center text-xs transition">
                                         <i class="fa-solid fa-bookmark ${isSaved ? "text-rose-500" : "text-slate-400 hover:text-rose-400"}"></i>
                                     </button>
@@ -1046,9 +1050,9 @@
                             }
 
                             <div class="pt-4 mt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-                                <button onclick="window.openPdfViewer('${encodeURIComponent(item.title)}', '${docUrl}', '${item.type || "Notes"}')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-sky-950/60 text-slate-700 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400 text-xs font-bold transition flex items-center gap-1.5 border border-slate-200 dark:border-slate-700">
-                                    <i class="fa-regular fa-eye"></i>
-                                    <span>Preview</span>
+                                <button type="button" class="dc-resource-share-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-sky-950/60 text-slate-700 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400 text-xs font-bold transition flex items-center gap-1.5 border border-slate-200 dark:border-slate-700" data-share-title="${encodedShareTitle}" data-share-url="${encodedShareUrl}" data-share-details="${encodedShareDetails}" title="Share this resource" aria-label="Share this resource">
+                                    <i class="fa-solid fa-share-nodes"></i>
+                                    <span>Share</span>
                                 </button>
 
                                 <a href="${docUrl}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5">
@@ -1074,6 +1078,9 @@
           const resourceUrl = decodeURIComponent(
             shareButton.dataset.shareUrl || "",
           );
+          const cardDetails = decodeURIComponent(
+            shareButton.dataset.shareDetails || "",
+          );
           const shareUrl =
             resourceUrl && resourceUrl !== "#"
               ? new URL(resourceUrl, window.location.href).href
@@ -1081,7 +1088,12 @@
 
           window.dcShare?.({
             title,
-            text: `Check out ${title} on Diploma Campus.`,
+            text: [
+              cardDetails,
+              `Open this resource on Diploma Campus: ${shareUrl}`,
+            ]
+              .filter(Boolean)
+              .join("\n\n"),
             url: shareUrl,
           });
         });

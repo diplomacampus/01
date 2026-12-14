@@ -45,9 +45,12 @@
             }
         }
 
-        const copied = await copyLink(shareUrl);
+        const shareContent = [shareData.title, shareData.text, shareUrl]
+            .filter(Boolean)
+            .join('\n\n');
+        const copied = await copyLink(shareContent);
         if (copied) {
-            notify('Link copied to your clipboard!', 'success');
+            notify('Share details copied to your clipboard!', 'success');
         } else {
             notify('Unable to copy the link. Please copy it from the address bar.', 'error');
         }

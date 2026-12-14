@@ -136,11 +136,37 @@
                         <span>Sign In</span>
                     </a>
 
-                    <!-- User Profile Avatar (When logged in) -->
+                    <!-- User Profile Avatar & Dropdown (When logged in) -->
                     <div id="dc-nav-user-dropdown" class="relative hidden">
-                        <img id="dc-nav-avatar" src="https://ui-avatars.com/api/?name=Student&background=0284c7&color=fff" 
-                            alt="Profile" 
-                            class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border-2 border-sky-500 object-cover cursor-pointer hover:ring-2 hover:ring-sky-400 transition">
+                        <button type="button" id="dc-nav-avatar-btn" aria-haspopup="true" aria-expanded="false" title="View Profile" class="flex items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-sky-400 transition">
+                            <img id="dc-nav-avatar" src="https://ui-avatars.com/api/?name=Student&background=0284c7&color=fff" 
+                                alt="Profile" referrerpolicy="no-referrer"
+                                class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-sky-500 object-cover cursor-pointer hover:ring-2 hover:ring-sky-400 transition bg-white">
+                        </button>
+                        <div id="dc-nav-profile-menu" class="hidden absolute right-0 mt-2.5 w-64 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl shadow-slate-900/15 p-3 z-50">
+                            <div class="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+                                <img id="dc-menu-avatar" src="" alt="Profile" referrerpolicy="no-referrer" class="w-10 h-10 rounded-full border border-sky-500/40 object-cover shrink-0 bg-white">
+                                <div class="min-w-0">
+                                    <p id="dc-menu-name" class="text-xs font-bold text-slate-900 dark:text-white truncate"></p>
+                                    <p id="dc-menu-email" class="text-[11px] text-slate-500 dark:text-slate-400 truncate"></p>
+                                    <span id="dc-menu-role" class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400"></span>
+                                </div>
+                            </div>
+                            <div class="pt-2 space-y-1 text-xs font-semibold">
+                                <a href="login.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-sky-600 dark:hover:text-sky-400 transition">
+                                    <i class="fa-solid fa-user-circle w-4 text-center text-sky-500"></i>
+                                    <span>View Full Profile</span>
+                                </a>
+                                <a id="dc-menu-admin-link" href="admin.html" class="hidden flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+                                    <i class="fa-solid fa-shield-halved w-4 text-center"></i>
+                                    <span>Admin Control Center</span>
+                                </a>
+                                <button type="button" id="dc-menu-logout-btn" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition text-left">
+                                    <i class="fa-solid fa-arrow-right-from-bracket w-4 text-center"></i>
+                                    <span>Sign Out</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Mobile Hamburger Menu Button -->
@@ -345,13 +371,80 @@
     if (shareBtn) shareBtn.addEventListener('click', handleShare);
     if (sidebarShareBtn) sidebarShareBtn.addEventListener('click', handleShare);
 
-    // Auth Change Event Handler
-    window.addEventListener('dc-auth-change', (e) => {
-        const { user, isAdmin } = e.detail;
+    // Auth Change Event Handler & Profile Dropdown
+    function getAvatarFallback(displayName, email) {
+        const label = displayName || (email ? email.split('@')[0] : 'Student');
+        return `https://ui-avatars.com/api/?name=${encodeURIComponent(label)}&background=0284c7&color=fff`;
+    }
+
+    function applyAvatarImage(imgEl, photoURL, fallbackURL) {
+        if (!imgEl) return;
+        imgEl.referrerPolicy = 'no-referrer';
+        imgEl.onerror = () => {
+            imgEl.onerror = null;
+            imgEl.src = fallbackURL;
+        };
+        imgEl.src = photoURL || fallbackURL;
+    }
+
+    function closeProfileMenu() {
+        const profileMenu = document.getElementById('dc-nav-profile-menu');
+        const avatarBtn = document.getElementById('dc-nav-avatar-btn');
+        if (profileMenu && !profileMenu.classList.contains('hidden')) {
+            profileMenu.classList.add('hidden');
+        }
+        if (avatarBtn) {
+            avatarBtn.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    function initProfileDropdownEvents() {
+        const avatarBtn = document.getElementById('dc-nav-avatar-btn');
+        const profileMenu = document.getElementById('dc-nav-profile-menu');
+        const menuLogoutBtn = document.getElementById('dc-menu-logout-btn');
+        const userDropdown = document.getElementById('dc-nav-user-dropdown');
+
+        if (avatarBtn && profileMenu && !avatarBtn.dataset.bound) {
+            avatarBtn.dataset.bound = 'true';
+            avatarBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpening = profileMenu.classList.contains('hidden');
+                profileMenu.classList.toggle('hidden', !isOpening);
+                avatarBtn.setAttribute('aria-expanded', isOpening ? 'true' : 'false');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (userDropdown && !userDropdown.contains(e.target)) {
+                    closeProfileMenu();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeProfileMenu();
+            });
+        }
+
+        if (menuLogoutBtn && !menuLogoutBtn.dataset.bound) {
+            menuLogoutBtn.dataset.bound = 'true';
+            menuLogoutBtn.addEventListener('click', async () => {
+                closeProfileMenu();
+                if (window.DC_AUTH) await window.DC_AUTH.logout();
+            });
+        }
+    }
+
+    function applyAuthUI(user, isAdmin) {
         const loginBtn = document.getElementById('dc-nav-login-btn');
         const userDropdown = document.getElementById('dc-nav-user-dropdown');
         const userAvatar = document.getElementById('dc-nav-avatar');
+        const menuAvatar = document.getElementById('dc-menu-avatar');
+        const menuName = document.getElementById('dc-menu-name');
+        const menuEmail = document.getElementById('dc-menu-email');
+        const menuRole = document.getElementById('dc-menu-role');
+        const menuAdminLink = document.getElementById('dc-menu-admin-link');
         const sidebarAuth = document.getElementById('dc-sidebar-auth');
+
+        initProfileDropdownEvents();
 
         // Check or create admin nav button
         let adminNavBtn = document.getElementById('dc-nav-admin-btn');
@@ -365,31 +458,51 @@
         }
 
         if (isAdmin) {
-            if (adminNavBtn) adminNavBtn.classList.remove('hidden');
+            if (adminNavBtn) {
+                adminNavBtn.classList.remove('hidden');
+                adminNavBtn.classList.add('sm:inline-flex');
+            }
         } else {
-            if (adminNavBtn) adminNavBtn.classList.add('hidden');
+            if (adminNavBtn) {
+                adminNavBtn.classList.add('hidden');
+                adminNavBtn.classList.remove('sm:inline-flex');
+            }
         }
 
         if (user) {
-            if (loginBtn) loginBtn.classList.add('hidden');
+            const displayName = user.displayName || user.email?.split('@')[0] || (isAdmin ? 'Admin' : 'Student');
+            const fallbackPhoto = getAvatarFallback(displayName, user.email);
+
+            if (loginBtn) {
+                loginBtn.classList.add('hidden');
+                loginBtn.classList.remove('sm:inline-flex');
+            }
             if (userDropdown) {
                 userDropdown.classList.remove('hidden');
+                applyAvatarImage(userAvatar, user.photoURL, fallbackPhoto);
+                applyAvatarImage(menuAvatar, user.photoURL, fallbackPhoto);
                 if (userAvatar) {
-                    const photo = user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || 'User')}&background=0284c7&color=fff`;
-                    userAvatar.src = photo;
-                    userAvatar.title = isAdmin ? "Administrator - Click for Profile/Admin" : "Student Profile";
-                    userAvatar.onclick = () => window.location.href = isAdmin ? 'admin.html' : 'login.html';
+                    userAvatar.title = `${displayName}${user.email ? ` (${user.email})` : ''} - View Profile`;
+                }
+                if (menuName) menuName.textContent = displayName;
+                if (menuEmail) menuEmail.textContent = user.email || '';
+                if (menuRole) {
+                    menuRole.textContent = isAdmin ? 'Site Administrator' : 'Diploma Student';
+                    menuRole.className = isAdmin
+                        ? 'inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-400'
+                        : 'inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400';
+                }
+                if (menuAdminLink) {
+                    menuAdminLink.classList.toggle('hidden', !isAdmin);
                 }
             }
             if (sidebarAuth) {
-                const displayName = user.displayName || user.email?.split('@')[0] || (isAdmin ? 'Admin' : 'Student');
-                const photo = user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0284c7&color=fff`;
                 sidebarAuth.innerHTML = `
                 <div class="flex items-center gap-2.5 mb-2.5">
-                    <img src="${photo}" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 object-cover bg-white" alt="User">
+                    <img id="dc-sidebar-avatar" class="w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700 object-cover bg-white" alt="User">
                     <div class="overflow-hidden">
-                        <p class="text-xs font-bold text-slate-800 dark:text-white truncate">${displayName} ${isAdmin ? '🛡️' : ''}</p>
-                        <p class="text-[10px] text-slate-400 truncate">${user.email || 'Student'}</p>
+                        <p id="dc-sidebar-name" class="text-xs font-bold text-slate-800 dark:text-white truncate"></p>
+                        <p id="dc-sidebar-email" class="text-[10px] text-slate-400 truncate"></p>
                     </div>
                 </div>
                 ${isAdmin ? `
@@ -400,16 +513,24 @@
                 </div>
                 ` : ''}
                 <div class="grid grid-cols-2 gap-2">
-                    <a href="login.html" class="text-center py-2 bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 hover:bg-sky-100 rounded-xl text-xs font-bold transition">Dashboard</a>
+                    <a href="login.html" class="text-center py-2 bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 hover:bg-sky-100 rounded-xl text-xs font-bold transition">My Profile</a>
                     <button id="dc-sidebar-logout" class="py-2 bg-red-50 dark:bg-red-950/50 text-red-600 hover:bg-red-100 rounded-xl text-xs font-bold transition">Sign Out</button>
                 </div>
                 `;
+                applyAvatarImage(document.getElementById('dc-sidebar-avatar'), user.photoURL, fallbackPhoto);
+                const sidebarNameEl = document.getElementById('dc-sidebar-name');
+                const sidebarEmailEl = document.getElementById('dc-sidebar-email');
+                if (sidebarNameEl) sidebarNameEl.textContent = `${displayName}${isAdmin ? ' 🛡️' : ''}`;
+                if (sidebarEmailEl) sidebarEmailEl.textContent = user.email || 'Student';
                 document.getElementById('dc-sidebar-logout')?.addEventListener('click', () => {
                     if (window.DC_AUTH) window.DC_AUTH.logout();
                 });
             }
         } else {
-            if (loginBtn) loginBtn.classList.remove('hidden');
+            closeProfileMenu();
+            if (loginBtn) {
+                loginBtn.classList.add('hidden', 'sm:inline-flex');
+            }
             if (userDropdown) userDropdown.classList.add('hidden');
             if (sidebarAuth) {
                 sidebarAuth.innerHTML = `
@@ -419,7 +540,18 @@
                 `;
             }
         }
+    }
+
+    window.addEventListener('dc-auth-change', (e) => {
+        const { user, isAdmin } = e.detail;
+        applyAuthUI(user, isAdmin);
     });
+
+    if (window.DC_AUTH && window.DC_AUTH.currentUser) {
+        applyAuthUI(window.DC_AUTH.currentUser, window.DC_AUTH.isAdmin);
+    } else {
+        initProfileDropdownEvents();
+    }
 
     // Dynamic Navigation Spacer Height Sync
     function syncNavSpacer() {

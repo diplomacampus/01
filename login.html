@@ -129,8 +129,9 @@
             <!-- Profile Dashboard (Visible when logged in) -->
             <div id="profile-box" class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl space-y-6 hidden">
                 <div class="text-center space-y-3">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-sky-600 to-indigo-600 flex items-center justify-center text-white text-2xl font-bold mx-auto shadow-md" id="dash-avatar">
-                        U
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-sky-600 to-indigo-600 flex items-center justify-center text-white text-2xl font-bold mx-auto shadow-md overflow-hidden border-2 border-sky-500/40" id="dash-avatar">
+                        <img id="dash-avatar-img" src="" alt="Profile Photo" referrerpolicy="no-referrer" class="w-full h-full object-cover hidden">
+                        <span id="dash-avatar-fallback">U</span>
                     </div>
                     <div>
                         <h2 class="text-xl font-heading font-bold text-slate-900 dark:text-white" id="dash-name">Student Member</h2>
@@ -172,8 +173,11 @@
     </main>
 
     <script type="module">
-        import { auth, loginWithGoogle, logoutUser, isAdmin } from './assets/js/firebase-app.js';
-        import { signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import {
+            auth, loginWithGoogle, logoutUser, isAdmin,
+            signInWithEmailAndPassword, createUserWithEmailAndPassword,
+            updateProfile, sendPasswordResetEmail
+        } from './assets/js/firebase-app.js';
 
         document.addEventListener('DOMContentLoaded', () => {
             const authBox = document.getElementById('auth-box');
@@ -198,10 +202,27 @@
                     authBox.classList.add('hidden');
                     profileBox.classList.remove('hidden');
 
-                    const displayName = user.displayName || user.email.split('@')[0];
+                    const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'Student');
+                    const fallbackAvatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0284c7&color=fff`;
+                    const avatarImg = document.getElementById('dash-avatar-img');
+                    const avatarFallback = document.getElementById('dash-avatar-fallback');
+
                     document.getElementById('dash-name').textContent = displayName;
-                    document.getElementById('dash-email').textContent = user.email;
-                    document.getElementById('dash-avatar').textContent = displayName.charAt(0).toUpperCase();
+                    document.getElementById('dash-email').textContent = user.email || '';
+
+                    if (avatarFallback) {
+                        avatarFallback.textContent = displayName.charAt(0).toUpperCase();
+                    }
+                    if (avatarImg && avatarFallback) {
+                        avatarImg.onerror = () => {
+                            avatarImg.onerror = null;
+                            avatarImg.classList.add('hidden');
+                            avatarFallback.classList.remove('hidden');
+                        };
+                        avatarImg.src = user.photoURL || fallbackAvatarUrl;
+                        avatarImg.classList.remove('hidden');
+                        avatarFallback.classList.add('hidden');
+                    }
 
                     if (isAdmin(user)) {
                         document.getElementById('dash-badge').textContent = 'Site Administrator 🛡️';
@@ -209,6 +230,7 @@
                         adminDashCta.classList.remove('hidden');
                     } else {
                         document.getElementById('dash-badge').textContent = 'Diploma Student Member';
+                        document.getElementById('dash-badge').className = 'inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
                         adminDashCta.classList.add('hidden');
                     }
                 } else {

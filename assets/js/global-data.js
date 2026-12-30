@@ -31,10 +31,12 @@ window.DC_DATA = {
         }
     ],
     "community": {
-        "whatsapp_2025_28": "https://chat.whatsapp.com/BB67PLuAj3vIZs4jbF0SKc?mode=gi_t",
-        "whatsapp_2024_27": "https://chat.whatsapp.com/LFGSEy4uJsL4GcOL1rN2ui?mode=gi_t",
+        "whatsapp_2024_27": "https://chat.whatsapp.com/LFGSEy4uJsL4GcOL1rN2ui?s=cl&p=a&iam=2",
+        "whatsapp_2025_28": "https://chat.whatsapp.com/Hwkx6sbrZETD427NKzZv8Q?s=cl&p=a&iam=2",
+        "whatsapp_2026_29": "https://chat.whatsapp.com/F8x6QSDHYZ7L7RI7Tx9c7i?s=cl&p=a&iam=2",
         "whatsapp_channel": "https://whatsapp.com/channel/0029Vb7izReKAwEfwz7Ixl1q",
         "telegram_channel": "https://t.me/diplomacampus",
+        "instagram": "https://www.instagram.com/thediplomacampus",
         "admin_email": "diplomacampus@gmail.com"
     },
     "updates": [

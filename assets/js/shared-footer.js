@@ -18,16 +18,28 @@
                     <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
                         Jharkhand's most comprehensive digital educational platform for Diploma, Polytechnic, JUT Semester exams, and D2D (Diploma to Degree) lateral entry preparation.
                     </p>
-                    <div class="flex items-center gap-3 pt-2">
-                        <a href="https://chat.whatsapp.com/BB67PLuAj3vIZs4jbF0SKc?mode=gi_t" target="_blank" rel="noopener" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-[#25D366] hover:text-white text-slate-400 flex items-center justify-center transition shadow-sm" title="WhatsApp Group">
+                    <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                        <a href="https://chat.whatsapp.com/F8x6QSDHYZ7L7RI7Tx9c7i?s=cl&p=a&iam=2" target="_blank" rel="noopener" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-[#25D366] hover:text-white text-slate-400 flex items-center justify-center transition shadow-sm" title="WhatsApp Group (2026-29)">
                             <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </a>
+                        <a href="https://whatsapp.com/channel/0029Vb7izReKAwEfwz7Ixl1q" target="_blank" rel="noopener" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-white text-slate-400 flex items-center justify-center transition shadow-sm" title="WhatsApp Channel">
+                            <i class="fa-solid fa-bullhorn text-sm"></i>
                         </a>
                         <a href="https://t.me/diplomacampus" target="_blank" rel="noopener" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-[#0088cc] hover:text-white text-slate-400 flex items-center justify-center transition shadow-sm" title="Telegram Channel">
                             <i class="fa-brands fa-telegram text-lg"></i>
                         </a>
-                        <a href="https://whatsapp.com/channel/0029Vb7izReKAwEfwz7Ixl1q" target="_blank" rel="noopener" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-white text-slate-400 flex items-center justify-center transition shadow-sm" title="WhatsApp Channel">
-                            <i class="fa-solid fa-bullhorn text-sm"></i>
+                        <a href="https://www.instagram.com/thediplomacampus" target="_blank" rel="noopener" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 hover:text-white text-slate-400 flex items-center justify-center transition shadow-sm" title="Instagram @thediplomacampus">
+                            <i class="fa-brands fa-instagram text-lg"></i>
                         </a>
+                        <a href="mailto:diplomacampus@gmail.com" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-white text-slate-400 flex items-center justify-center transition shadow-sm" title="Email Support">
+                            <i class="fa-solid fa-envelope text-sm"></i>
+                        </a>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 pt-1 text-[11px] font-bold">
+                        <span class="text-slate-500 mr-1">Batches:</span>
+                        <a href="https://chat.whatsapp.com/LFGSEy4uJsL4GcOL1rN2ui?s=cl&p=a&iam=2" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-[#25D366] text-slate-300 hover:text-white transition">2024–27</a>
+                        <a href="https://chat.whatsapp.com/Hwkx6sbrZETD427NKzZv8Q?s=cl&p=a&iam=2" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-[#25D366] text-slate-300 hover:text-white transition">2025–28</a>
+                        <a href="https://chat.whatsapp.com/F8x6QSDHYZ7L7RI7Tx9c7i?s=cl&p=a&iam=2" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-[#25D366] text-slate-300 hover:text-white transition">2026–29</a>
                     </div>
                 </div>
 
@@ -46,6 +58,8 @@
                 <div>
                     <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Tools & Hubs</h4>
                     <ul class="space-y-2.5 text-sm">
+                        <li><a href="pdf-tools.html" class="hover:text-sky-400 transition">PDF Tools (DocStudio)</a></li>
+                        <li><a href="image-tools.html" class="hover:text-sky-400 transition">Image Tools (PixelLab)</a></li>
                         <li><a href="test-series.html" class="hover:text-sky-400 transition">Mock Test Series</a></li>
                         <li><a href="tools.html" class="hover:text-sky-400 transition">College Predictor</a></li>
                         <li><a href="tools.html#cgpa" class="hover:text-sky-400 transition">JUT CGPA Converter</a></li>

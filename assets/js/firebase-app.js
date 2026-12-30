@@ -3,6 +3,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebas
 import { 
     getAuth, 
     signInWithPopup, 
+    signInWithRedirect,
+    getRedirectResult,
     GoogleAuthProvider, 
     signOut, 
     onAuthStateChanged, 
@@ -72,7 +74,7 @@ export function logoutUser() {
 
 export { 
     app, auth, db, storage, googleProvider,
-    signInWithPopup, signOut, onAuthStateChanged,
+    signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged,
     signInWithEmailAndPassword, createUserWithEmailAndPassword,
     sendPasswordResetEmail, updateProfile,
     ref, set, push, get, remove, update, onValue, query, limitToLast, orderByChild, onChildAdded, onChildRemoved,

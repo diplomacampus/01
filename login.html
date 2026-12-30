@@ -83,10 +83,13 @@
                 </div>
 
                 <!-- Google 1-Click Sign-In Button -->
-                <button id="btn-google-login" class="w-full py-3 px-4 rounded-2xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-750 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-semibold text-xs flex items-center justify-center gap-3 transition-all shadow-sm">
+                <button type="button" id="btn-google-login" class="w-full py-3 px-4 rounded-2xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-750 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-semibold text-xs flex items-center justify-center gap-3 transition-all shadow-sm disabled:opacity-60">
                     <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.4 9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z"/><path fill="#FBBC05" d="M5.6 14.8c-.2-.7-.4-1.5-.4-2.3 0-.8.2-1.6.4-2.3L1.9 7.3C.7 9.7 0 12 0 14.8s.7 5.1 1.9 7.5l3.7-2.9z"/><path fill="#34A853" d="M12 23.5c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2.4-6.4-5.2L1.9 16.5C3.7 20.2 7.5 23.5 12 23.5z"/></svg>
-                    <span>Continue with Google</span>
+                    <span id="google-btn-label">Continue with Google</span>
                 </button>
+
+                <!-- Inline Error Banner -->
+                <div id="auth-error-box" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-xs font-semibold text-rose-700 dark:text-rose-300"></div>
 
                 <div class="flex items-center gap-3">
                     <div class="h-px bg-slate-200 dark:bg-slate-800 flex-grow"></div>
@@ -174,15 +177,46 @@
 
     <script type="module">
         import {
-            auth, loginWithGoogle, logoutUser, isAdmin,
+            auth, googleProvider, loginWithGoogle, logoutUser, isAdmin,
+            signInWithRedirect, getRedirectResult, onAuthStateChanged,
             signInWithEmailAndPassword, createUserWithEmailAndPassword,
             updateProfile, sendPasswordResetEmail
         } from './assets/js/firebase-app.js';
 
-        document.addEventListener('DOMContentLoaded', () => {
+        function formatAuthError(err) {
+            const code = err?.code || '';
+            switch (code) {
+                case 'auth/invalid-credential':
+                case 'auth/wrong-password':
+                case 'auth/user-not-found':
+                    return 'Invalid email or password. Please check your credentials and try again.';
+                case 'auth/invalid-email':
+                    return 'Please enter a valid email address.';
+                case 'auth/email-already-in-use':
+                    return 'This email is already registered. Please switch to Sign In.';
+                case 'auth/weak-password':
+                    return 'Password should be at least 6 characters long.';
+                case 'auth/too-many-requests':
+                    return 'Too many failed attempts. Please wait a minute and try again.';
+                case 'auth/network-request-failed':
+                    return 'Network error. Please check your internet connection and try again.';
+                case 'auth/unauthorized-domain':
+                    return `Domain "${window.location.hostname}" is not authorized in Firebase Authentication settings.`;
+                case 'auth/operation-not-allowed':
+                    return 'This sign-in method is not enabled in Firebase Console.';
+                case 'auth/popup-closed-by-user':
+                    return 'Sign-in popup was closed before completing.';
+                default:
+                    return err?.message || 'Authentication failed. Please try again.';
+            }
+        }
+
+        function initLoginPage() {
             const authBox = document.getElementById('auth-box');
             const profileBox = document.getElementById('profile-box');
+            const authErrorBox = document.getElementById('auth-error-box');
             const googleBtn = document.getElementById('btn-google-login');
+            const googleBtnLabel = document.getElementById('google-btn-label');
             const authForm = document.getElementById('email-auth-form');
             const authTitle = document.getElementById('auth-title');
             const authSubtitle = document.getElementById('auth-subtitle');
@@ -196,9 +230,24 @@
 
             let isSignUp = false;
 
-            // Auth State Listener
-            auth.onAuthStateChanged((user) => {
+            function showError(msg) {
+                if (authErrorBox) {
+                    authErrorBox.textContent = msg;
+                    authErrorBox.classList.remove('hidden');
+                }
+                if (window.showToast) window.showToast(msg, 'error');
+            }
+
+            function clearError() {
+                if (authErrorBox) {
+                    authErrorBox.textContent = '';
+                    authErrorBox.classList.add('hidden');
+                }
+            }
+
+            function renderProfile(user) {
                 if (user) {
+                    clearError();
                     authBox.classList.add('hidden');
                     profileBox.classList.remove('hidden');
 
@@ -225,7 +274,7 @@
                     }
 
                     if (isAdmin(user)) {
-                        document.getElementById('dash-badge').textContent = 'Site Administrator 🛡️';
+                        document.getElementById('dash-badge').textContent = 'Site Administrator';
                         document.getElementById('dash-badge').className = 'inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300';
                         adminDashCta.classList.remove('hidden');
                     } else {
@@ -237,70 +286,114 @@
                     authBox.classList.remove('hidden');
                     profileBox.classList.add('hidden');
                 }
+            }
+
+            // Complete any pending Google redirect login
+            getRedirectResult(auth).then((result) => {
+                if (result?.user) {
+                    renderProfile(result.user);
+                    if (window.showToast) window.showToast('Signed in successfully!', 'success');
+                }
+            }).catch((err) => {
+                showError(formatAuthError(err));
             });
 
-            // Google Login
+            // Auth State Listener
+            onAuthStateChanged(auth, (user) => {
+                renderProfile(user);
+            });
+
+            // Google Login (Popup with Redirect fallback)
             googleBtn.addEventListener('click', async () => {
+                clearError();
+                googleBtn.disabled = true;
+                if (googleBtnLabel) googleBtnLabel.textContent = 'Signing in...';
                 try {
-                    await loginWithGoogle();
-                    if (window.showToast) window.showToast("Signed in successfully!", "success");
+                    const res = await loginWithGoogle();
+                    if (res?.user) renderProfile(res.user);
+                    if (window.showToast) window.showToast('Signed in successfully!', 'success');
                 } catch (err) {
-                    if (window.showToast) window.showToast("Sign in failed: " + err.message, "error");
+                    if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/operation-not-supported-in-this-environment') {
+                        try {
+                            await signInWithRedirect(auth, googleProvider);
+                            return;
+                        } catch (redirErr) {
+                            showError(formatAuthError(redirErr));
+                        }
+                    } else {
+                        showError(formatAuthError(err));
+                    }
+                } finally {
+                    googleBtn.disabled = false;
+                    if (googleBtnLabel) googleBtnLabel.textContent = 'Continue with Google';
                 }
             });
 
             // Toggle Mode
             toggleModeBtn.addEventListener('click', () => {
+                clearError();
                 isSignUp = !isSignUp;
                 if (isSignUp) {
-                    authTitle.textContent = "Create Student Account";
+                    authTitle.textContent = 'Create Student Account';
                     authSubtitle.textContent = "Join Jharkhand's largest polytechnic network";
                     nameFieldGroup.classList.remove('hidden');
-                    submitBtn.textContent = "Create Account";
-                    togglePrompt.textContent = "Already have an account?";
-                    toggleModeBtn.textContent = "Sign In";
+                    submitBtn.textContent = 'Create Account';
+                    togglePrompt.textContent = 'Already have an account?';
+                    toggleModeBtn.textContent = 'Sign In';
                 } else {
-                    authTitle.textContent = "Welcome to Diploma Campus";
-                    authSubtitle.textContent = "Sign in with your Google account or email";
+                    authTitle.textContent = 'Welcome to Diploma Campus';
+                    authSubtitle.textContent = 'Sign in with your Google account or email';
                     nameFieldGroup.classList.add('hidden');
-                    submitBtn.textContent = "Sign In";
+                    submitBtn.textContent = 'Sign In';
                     togglePrompt.textContent = "Don't have an account?";
-                    toggleModeBtn.textContent = "Create Account";
+                    toggleModeBtn.textContent = 'Create Account';
                 }
             });
 
             // Form Submit (Email)
             authForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const email = document.getElementById('auth-email').value;
+                clearError();
+                const email = document.getElementById('auth-email').value.trim();
                 const password = document.getElementById('auth-password').value;
+
+                submitBtn.disabled = true;
+                const origLabel = submitBtn.textContent;
+                submitBtn.textContent = isSignUp ? 'Creating Account...' : 'Signing In...';
 
                 try {
                     if (isSignUp) {
-                        const name = document.getElementById('auth-name').value;
+                        const name = document.getElementById('auth-name').value.trim();
                         const cred = await createUserWithEmailAndPassword(auth, email, password);
                         if (name) {
                             await updateProfile(cred.user, { displayName: name });
                         }
-                        if (window.showToast) window.showToast("Account created successfully!", "success");
+                        renderProfile(cred.user);
+                        if (window.showToast) window.showToast('Account created successfully!', 'success');
                     } else {
-                        await signInWithEmailAndPassword(auth, email, password);
-                        if (window.showToast) window.showToast("Signed in successfully!", "success");
+                        const cred = await signInWithEmailAndPassword(auth, email, password);
+                        renderProfile(cred.user);
+                        if (window.showToast) window.showToast('Signed in successfully!', 'success');
                     }
                 } catch (err) {
-                    if (window.showToast) window.showToast(err.message, "error");
+                    showError(formatAuthError(err));
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = origLabel;
                 }
             });
 
             // Forgot Password
             forgotPwdBtn.addEventListener('click', async () => {
-                const email = prompt("Enter your registered email address to receive password reset link:");
+                clearError();
+                const emailInput = document.getElementById('auth-email').value.trim();
+                const email = emailInput || prompt('Enter your registered email address to receive password reset link:');
                 if (email) {
                     try {
-                        await sendPasswordResetEmail(auth, email);
-                        if (window.showToast) window.showToast("Password reset email sent!", "info");
+                        await sendPasswordResetEmail(auth, email.trim());
+                        if (window.showToast) window.showToast('Password reset email sent!', 'info');
                     } catch (err) {
-                        if (window.showToast) window.showToast(err.message, "error");
+                        showError(formatAuthError(err));
                     }
                 }
             });
@@ -308,16 +401,21 @@
             // Logout
             logoutBtn.addEventListener('click', async () => {
                 await logoutUser();
-                if (window.showToast) window.showToast("Signed out", "info");
+                if (window.showToast) window.showToast('Signed out', 'info');
             });
-        });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initLoginPage);
+        } else {
+            initLoginPage();
+        }
     </script>
     
     <div id="dc-footer-mount"></div>
     <div id="dc-global-footer"></div>
 
     <!-- Core Scripts -->
-    <script type="module" src="assets/js/firebase-app.js"></script>
     <script src="assets/js/shared-nav.js"></script>
     <script src="assets/js/shared-footer.js"></script>
     <script src="assets/js/global-search.js"></script>

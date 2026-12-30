@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All-in-One Image Tools - Compress, Resize, Crop, Edit & More | Diploma Campus</title>
+    <meta name="description" content="13+ free bulk image editing tools right in your browser. Compress, resize, crop, convert to/from JPG, photo editor, upscale, remove background, watermark, meme generator, rotate, HTML to image, and blur faces.">
+    <meta name="author" content="Diploma Campus Team">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://diplomacampus.in/image-tools.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Outfit', 'sans-serif'] } } }
+        }
+    </script>
+
+    <script src="assets/js/global-data.js"></script>
+    <script src="assets/js/toast.js"></script>
+    <script src="assets/js/image-tools-registry.js"></script>
+    <script src="assets/js/image-tools-engine.js"></script>
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-sky-500 selection:text-white transition-colors duration-200">
+    <div id="dc-header-mount"></div>
+    <div id="dc-global-header"></div>
+
+    <main class="flex-grow pt-6 sm:pt-10 pb-16 relative overflow-hidden">
+        <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10 opacity-40 dark:opacity-20">
+            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-sky-200 dark:bg-sky-900/40 blur-3xl"></div>
+            <div class="absolute bottom-0 -right-24 w-96 h-96 rounded-full bg-indigo-200 dark:bg-indigo-900/40 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/70 px-3.5 py-1 rounded-full border border-sky-200 dark:border-sky-900">
+                    <i class="fa-solid fa-images"></i> 100% Free &amp; Works Offline in Your Browser
+                </span>
+                <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-heading font-black text-slate-900 dark:text-white mt-4 leading-tight tracking-tight">
+                    Every tool you could want to edit images in bulk
+                </h1>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2.5">
+                    Your online photo editor is here and forever free!
+                </p>
+
+                <div class="mt-5 max-w-md mx-auto relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input id="img-tool-search" type="text" placeholder="Search image tool (e.g. compress, resize, crop, meme, blur)..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-800 dark:text-white shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                </div>
+            </div>
+
+            <div id="img-category-tabs" class="flex flex-wrap items-center justify-center gap-2 mb-8"></div>
+            <div id="img-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4"></div>
+
+            <div class="mt-12 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+                <div class="flex items-start gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0 text-sm"><i class="fa-solid fa-shield-halved"></i></span>
+                    <div>
+                        <p class="font-bold text-slate-800 dark:text-slate-200">Private Client-Side Processing</p>
+                        <p class="mt-0.5">All image edits, resizing, background removal, watermarking, meme creation, and face blurring run directly on your device using HTML5 Canvas.</p>
+                    </div>
+                </div>
+                <div class="flex gap-2 shrink-0">
+                    <a href="pdf-tools.html" class="px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 font-bold border border-rose-200 dark:border-rose-900 hover:bg-rose-100 transition">PDF Tools</a>
+                    <a href="tools.html" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold hover:bg-slate-200 transition">Academic Tools</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Interactive Image Tool Modal -->
+    <div id="img-tool-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-6">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full max-w-4xl max-h-[92vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+            <div class="px-5 sm:px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0 bg-slate-50/70 dark:bg-slate-950/50">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="imodal-icon" class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center text-base shrink-0"></div>
+                    <div class="min-w-0">
+                        <h2 id="imodal-title" class="font-heading font-extrabold text-base sm:text-lg text-slate-900 dark:text-white truncate"></h2>
+                        <p id="imodal-desc" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate"></p>
+                    </div>
+                </div>
+                <button id="imodal-close" type="button" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-rose-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5 custom-scroll">
+                <div id="imodal-dropzone" class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-sky-500 rounded-2xl p-6 text-center transition cursor-pointer bg-slate-50/60 dark:bg-slate-950/40">
+                    <input id="imodal-file-input" type="file" class="hidden">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center mx-auto text-xl mb-2.5"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                    <p class="text-sm font-bold text-slate-800 dark:text-white">Click to select image(s) or drag &amp; drop here</p>
+                    <p id="imodal-accept-hint" class="text-xs text-slate-500 dark:text-slate-400 mt-1">JPG, PNG, WebP, GIF, SVG supported</p>
+                </div>
+
+                <div id="imodal-file-list" class="space-y-2 hidden"></div>
+                <div id="imodal-options" class="space-y-4"></div>
+
+                <div id="imodal-progress-wrap" class="hidden space-y-1.5">
+                    <div class="flex justify-between text-xs font-semibold">
+                        <span id="imodal-progress-text" class="text-slate-600 dark:text-slate-300">Processing...</span>
+                        <span id="imodal-progress-pct" class="text-sky-600">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                        <div id="imodal-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-indigo-500 rounded-full transition-all duration-200" style="width:0%"></div>
+                    </div>
+                </div>
+
+                <div id="imodal-result" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-check"></i></span>
+                            <div>
+                                <p class="text-sm font-bold text-emerald-900 dark:text-emerald-200">Ready to download!</p>
+                                <p id="imodal-result-meta" class="text-xs text-emerald-700 dark:text-emerald-300"></p>
+                            </div>
+                        </div>
+                        <button id="imodal-download" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md transition">
+                            <i class="fa-solid fa-download mr-1"></i> Download
+                        </button>
+                    </div>
+                    <img id="imodal-preview" class="hidden max-h-80 mx-auto object-contain rounded-xl border border-slate-200 dark:border-slate-700 bg-[repeating-conic-gradient(#e2e8f0_0%_25%,transparent_0%_50%)_50%/16px_16px]" alt="Result preview">
+                </div>
+
+                <div id="imodal-error" class="hidden p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-xs font-semibold text-rose-700 dark:text-rose-300"></div>
+            </div>
+
+            <div class="px-5 sm:px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-950/50">
+                <button id="imodal-reset" type="button" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">Reset</button>
+                <button id="imodal-run" type="button" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-bold shadow-md flex items-center gap-2 disabled:opacity-50">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span id="imodal-run-label">Process Image</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="dc-footer-mount"></div>
+    <div id="dc-global-footer"></div>
+
+    <script>
+        (function () {
+            const categories = window.DC_IMG_CATEGORIES || [];
+            const tools = window.DC_IMG_TOOLS || [];
+            const engine = window.DC_IMG_ENGINE;
+
+            const tabsEl = document.getElementById('img-category-tabs');
+            const gridEl = document.getElementById('img-tools-grid');
+            const searchEl = document.getElementById('img-tool-search');
+            const modal = document.getElementById('img-tool-modal');
+            const dropzone = document.getElementById('imodal-dropzone');
+            const fileInput = document.getElementById('imodal-file-input');
+            const fileListEl = document.getElementById('imodal-file-list');
+            const optionsEl = document.getElementById('imodal-options');
+            const progressWrap = document.getElementById('imodal-progress-wrap');
+            const progressText = document.getElementById('imodal-progress-text');
+            const progressPct = document.getElementById('imodal-progress-pct');
+            const progressBar = document.getElementById('imodal-progress-bar');
+            const resultEl = document.getElementById('imodal-result');
+            const resultMeta = document.getElementById('imodal-result-meta');
+            const previewEl = document.getElementById('imodal-preview');
+            const errorEl = document.getElementById('imodal-error');
+            const runBtn = document.getElementById('imodal-run');
+
+            let activeCategory = 'all';
+            let activeTool = null;
+            let selectedFiles = [];
+            let lastOutput = null;
+            let state = {};
+
+            function renderTabs() {
+                tabsEl.innerHTML = categories.map(c => `
+                    <button type="button" data-cat="${c.id}" class="px-4 py-1.5 rounded-full text-xs font-bold border transition ${
+                        c.id === activeCategory
+                            ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white shadow-sm'
+                            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-400'
+                    }">${c.label}</button>`).join('');
+                tabsEl.querySelectorAll('button').forEach(b => b.onclick = () => { activeCategory = b.dataset.cat; renderTabs(); renderGrid(); });
+            }
+
+            function renderGrid() {
+                const q = (searchEl.value || '').trim().toLowerCase();
+                const list = tools.filter(t => (activeCategory === 'all' || t.categories.includes(activeCategory)) && (!q || t.name.toLowerCase().includes(q) || t.description.toLowerCase().includes(q)));
+                gridEl.innerHTML = list.map(t => `
+                    <button type="button" data-tool="${t.id}" class="group relative text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-500 hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col gap-3">
+                        ${t.badge ? `<span class="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800">${t.badge}</span>` : ''}
+                        <div class="w-10 h-10 rounded-xl ${t.iconTint} flex items-center justify-center text-lg group-hover:scale-110 transition-transform"><i class="fa-solid ${t.icon}"></i></div>
+                        <div>
+                            <h3 class="font-heading font-extrabold text-sm text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">${t.name}</h3>
+                            <p class="text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400 mt-1">${t.description}</p>
+                        </div>
+                    </button>`).join('') || '<div class="col-span-full text-center py-12 text-slate-400 text-sm">No image tools match your search.</div>';
+                gridEl.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => openModal(b.dataset.tool));
+            }
+
+            function resetUI() {
+                lastOutput = null;
+                progressWrap.classList.add('hidden');
+                resultEl.classList.add('hidden');
+                previewEl.classList.add('hidden');
+                errorEl.classList.add('hidden');
+            }
+
+            function setProgress(msg, pct) {
+                progressWrap.classList.remove('hidden');
+                progressText.textContent = msg;
+                const p = Math.min(100, Math.max(0, Math.round(pct)));
+                progressPct.textContent = p + '%';
+                progressBar.style.width = p + '%';
+            }
+
+            function renderFileList() {
+                if (!selectedFiles.length) { fileListEl.classList.add('hidden'); fileListEl.innerHTML = ''; return; }
+                fileListEl.classList.remove('hidden');
+                fileListEl.innerHTML = selectedFiles.map((f, i) => `
+                    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                        <span class="truncate font-semibold"><i class="fa-solid fa-image text-sky-500 mr-2"></i>${f.name} <span class="text-slate-400 font-normal">${engine.formatBytes(f.size)}</span></span>
+                        <button type="button" data-rm="${i}" class="text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-950 w-6 h-6 rounded"><i class="fa-solid fa-trash text-[10px]"></i></button>
+                    </div>`).join('');
+                fileListEl.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { selectedFiles.splice(parseInt(b.dataset.rm, 10), 1); renderFileList(); onFilesChanged(); });
+            }
+
+            async function onFilesChanged() {
+                if (!activeTool || !selectedFiles[0]) return;
+                if (activeTool.id === 'crop-image') await initCropUI(selectedFiles[0]);
+                if (activeTool.id === 'blur-face') await initBlurUI(selectedFiles[0]);
+            }
+
+            function openModal(id) {
+                activeTool = tools.find(t => t.id === id);
+                if (!activeTool) return;
+                selectedFiles = []; state = {}; resetUI();
+                document.getElementById('imodal-icon').className = `w-10 h-10 rounded-xl ${activeTool.iconBg} text-white flex items-center justify-center text-base shrink-0`;
+                document.getElementById('imodal-icon').innerHTML = `<i class="fa-solid ${activeTool.icon}"></i>`;
+                document.getElementById('imodal-title').textContent = activeTool.name;
+                document.getElementById('imodal-desc').textContent = activeTool.description;
+                document.getElementById('imodal-run-label').textContent = `Run ${activeTool.name}`;
+                document.getElementById('imodal-accept-hint').textContent = activeTool.multiple ? 'Select multiple images for bulk processing' : 'Select 1 image';
+                fileInput.accept = activeTool.accept;
+                fileInput.multiple = !!activeTool.multiple;
+                fileInput.value = '';
+                renderFileList();
+                renderOptions(id);
+                modal.classList.remove('hidden'); modal.classList.add('flex');
+            }
+
+            function closeModal() { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+
+            function renderOptions(id) {
+                const ic = 'w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500';
+                const lc = 'block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1';
+                switch (id) {
+                    case 'compress-image':
+                        optionsEl.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div><label class="${lc}">Quality (0.1 – 0.95)</label><input id="io-c-q" type="number" step="0.05" min="0.1" max="0.95" value="0.65" class="${ic}"></div>
+                            <div><label class="${lc}">Output Format</label><select id="io-c-fmt" class="${ic}"><option value="jpg">JPG (Smallest)</option><option value="webp">WebP (Modern)</option></select></div>
+                            <div><label class="${lc}">Max Width (px, 0 = keep)</label><input id="io-c-mw" type="number" min="0" value="0" class="${ic}"></div>
+                        </div>`; break;
+                    case 'resize-image':
+                        optionsEl.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div><label class="${lc}">Mode</label><select id="io-r-mode" class="${ic}"><option value="percent">By Percent (%)</option><option value="pixels">By Pixels (px)</option></select></div>
+                            <div><label class="${lc}">Percent (%)</label><input id="io-r-pct" type="number" value="50" min="5" max="400" class="${ic}"></div>
+                            <div><label class="${lc}">Width (px)</label><input id="io-r-w" type="number" placeholder="e.g. 1280" class="${ic}"></div>
+                            <div><label class="${lc}">Height (px)</label><input id="io-r-h" type="number" placeholder="Auto" class="${ic}"></div>
+                        </div>`; break;
+                    case 'crop-image':
+                        optionsEl.innerHTML = `<div id="crop-ws" class="text-xs text-slate-400">Upload an image above to drag your crop area visually.</div>`; break;
+                    case 'convert-to-jpg':
+                        optionsEl.innerHTML = `<div class="grid grid-cols-2 gap-3">
+                            <div><label class="${lc}">JPG Quality</label><input id="io-tj-q" type="number" step="0.05" min="0.2" max="1" value="0.9" class="${ic}"></div>
+                            <div><label class="${lc}">Background Color (for PNG)</label><input id="io-tj-bg" type="color" value="#ffffff" class="w-full h-9 rounded-xl border border-slate-200 dark:border-slate-700"></div>
+                        </div>`; break;
+                    case 'convert-from-jpg':
+                        optionsEl.innerHTML = `<div class="w-56"><label class="${lc}">Convert To</label><select id="io-fj-fmt" class="${ic}"><option value="png">PNG (Lossless)</option><option value="webp">WebP (Optimized)</option></select></div>`; break;
+                    case 'photo-editor':
+                        optionsEl.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div><label class="${lc}">Brightness %</label><input id="io-pe-br" type="range" min="30" max="180" value="100" class="w-full"></div>
+                            <div><label class="${lc}">Contrast %</label><input id="io-pe-co" type="range" min="30" max="180" value="100" class="w-full"></div>
+                            <div><label class="${lc}">Saturation %</label><input id="io-pe-sa" type="range" min="0" max="220" value="100" class="w-full"></div>
+                            <div><label class="${lc}">Grayscale %</label><input id="io-pe-gr" type="range" min="0" max="100" value="0" class="w-full"></div>
+                            <div><label class="${lc}">Sepia %</label><input id="io-pe-se" type="range" min="0" max="100" value="0" class="w-full"></div>
+                            <div><label class="${lc}">Blur (px)</label><input id="io-pe-bl" type="range" min="0" max="12" value="0" class="w-full"></div>
+                            <div><label class="${lc}">Border Frame (px)</label><input id="io-pe-bd" type="number" min="0" max="100" value="0" class="${ic}"></div>
+                            <div><label class="${lc}">Caption Text</label><input id="io-pe-tx" type="text" placeholder="Optional text" class="${ic}"></div>
+                        </div>`; break;
+                    case 'upscale-image':
+                        optionsEl.innerHTML = `<div class="grid grid-cols-2 gap-3">
+                            <div><label class="${lc}">Upscale Factor</label><select id="io-up-f" class="${ic}"><option value="2">2× Larger</option><option value="3">3× Larger</option><option value="4">4× Larger</option></select></div>
+                            <div class="flex items-end pb-2"><label class="inline-flex items-center gap-2 text-xs font-semibold"><input id="io-up-sh" type="checkbox" checked> Apply clarity sharpening</label></div>
+                        </div>`; break;
+                    case 'remove-bg':
+                        optionsEl.innerHTML = `<div class="grid grid-cols-2 gap-3">
+                            <div><label class="${lc}">Tolerance (10–120)</label><input id="io-bg-tol" type="range" min="10" max="120" value="42" class="w-full"></div>
+                            <div><label class="${lc}">Target Color (blank = auto corners)</label><input id="io-bg-hex" type="text" placeholder="e.g. #ffffff" class="${ic}"></div>
+                        </div>`; break;
+                    case 'watermark-image':
+                        optionsEl.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="sm:col-span-2"><label class="${lc}">Watermark Text</label><input id="io-wm-tx" type="text" value="DIPLOMA CAMPUS" class="${ic}"></div>
+                            <div><label class="${lc}">Position</label><select id="io-wm-pos" class="${ic}"><option value="diagonal">Diagonal</option><option value="tile">Tiled</option><option value="bottom-right">Bottom Right</option><option value="bottom">Bottom Center</option></select></div>
+                            <div><label class="${lc}">Opacity (0.05–1)</label><input id="io-wm-op" type="number" step="0.05" min="0.05" max="1" value="0.35" class="${ic}"></div>
+                        </div>`; break;
+                    case 'meme-generator':
+                        optionsEl.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div><label class="${lc}">Top Text</label><input id="io-mm-top" type="text" placeholder="WHEN EXAM IS TOMORROW" class="${ic}"></div>
+                            <div><label class="${lc}">Bottom Text</label><input id="io-mm-bot" type="text" placeholder="AND NOTES ARE ON DIPLOMA CAMPUS" class="${ic}"></div>
+                            <div><label class="${lc}">Font Size (%)</label><input id="io-mm-fs" type="number" min="5" max="20" value="9" class="${ic}"></div>
+                        </div>`; break;
+                    case 'rotate-image':
+                        optionsEl.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div><label class="${lc}">Rotation</label><select id="io-rot-ang" class="${ic}"><option value="90">90° Clockwise</option><option value="180">180°</option><option value="270">90° Counter-clockwise</option></select></div>
+                            <div><label class="${lc}">Apply To</label><select id="io-rot-only" class="${ic}"><option value="all">All Images</option><option value="landscape">Landscape Only</option><option value="portrait">Portrait Only</option></select></div>
+                            <div class="flex items-end pb-2"><label class="inline-flex items-center gap-2 text-xs font-semibold"><input id="io-rot-fl" type="checkbox"> Flip Horizontal</label></div>
+                        </div>`; break;
+                    case 'html-to-image':
+                        optionsEl.innerHTML = `<div class="space-y-3">
+                            <label class="${lc}">Paste HTML / CSS Code</label>
+                            <textarea id="io-hi-html" rows="6" placeholder="<h1>Hello Diploma Campus!</h1><p>Styled HTML to crisp PNG.</p>" class="${ic} font-mono"></textarea>
+                            <div class="w-48"><label class="${lc}">Output Format</label><select id="io-hi-fmt" class="${ic}"><option value="png">PNG</option><option value="jpg">JPG</option></select></div>
+                        </div>`; break;
+                    case 'blur-face':
+                        optionsEl.innerHTML = `<div id="blur-ws" class="text-xs text-slate-400">Upload an image above and drag rectangles over faces or private info to blur/pixelate.</div>`; break;
+                }
+            }
+
+            async function initCropUI(file) {
+                const ws = document.getElementById('crop-ws');
+                if (!ws) return;
+                const img = await engine.loadImage(file);
+                state.cropBox = { x: 0.1, y: 0.1, w: 0.8, h: 0.8 };
+                ws.innerHTML = `<div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">Drag on image to select crop rectangle</div>
+                    <div class="relative inline-block border border-slate-300 dark:border-slate-700 rounded-xl overflow-hidden max-w-full">
+                        <canvas id="crop-bg" class="block max-h-80 max-w-full h-auto"></canvas>
+                        <canvas id="crop-fg" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+                    </div>`;
+                const bg = document.getElementById('crop-bg'), fg = document.getElementById('crop-fg');
+                bg.width = fg.width = img.naturalWidth; bg.height = fg.height = img.naturalHeight;
+                bg.getContext('2d').drawImage(img, 0, 0);
+                const fctx = fg.getContext('2d');
+                const draw = () => {
+                    fctx.clearRect(0, 0, fg.width, fg.height);
+                    fctx.fillStyle = 'rgba(0,0,0,0.45)'; fctx.fillRect(0, 0, fg.width, fg.height);
+                    const b = state.cropBox;
+                    fctx.clearRect(b.x * fg.width, b.y * fg.height, b.w * fg.width, b.h * fg.height);
+                    fctx.strokeStyle = '#0ea5e9'; fctx.lineWidth = Math.max(2, fg.width / 250);
+                    fctx.strokeRect(b.x * fg.width, b.y * fg.height, b.w * fg.width, b.h * fg.height);
+                };
+                draw();
+                let start = null;
+                fg.onmousedown = e => { const r = fg.getBoundingClientRect(); start = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; };
+                fg.onmousemove = e => { if (!start) return; const r = fg.getBoundingClientRect(); const ex = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), ey = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)); state.cropBox = { x: Math.min(start.x, ex), y: Math.min(start.y, ey), w: Math.max(0.02, Math.abs(ex - start.x)), h: Math.max(0.02, Math.abs(ey - start.y)) }; draw(); };
+                window.addEventListener('mouseup', () => { start = null; });
+            }
+
+            async function initBlurUI(file) {
+                const ws = document.getElementById('blur-ws');
+                if (!ws) return;
+                const img = await engine.loadImage(file);
+                state.boxes = [];
+                ws.innerHTML = `<div class="flex flex-wrap items-center gap-2 mb-2 text-xs font-bold">
+                        <select id="io-bl-style" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><option value="blur">Smooth Blur</option><option value="pixelate">Pixelate Mosaic</option><option value="solid">Solid Bar</option></select>
+                        <input id="io-bl-str" type="number" min="6" max="40" value="18" class="w-20 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" title="Strength">
+                        <button type="button" id="io-bl-clr" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600">Clear Boxes</button>
+                    </div>
+                    <div class="relative inline-block border border-slate-300 dark:border-slate-700 rounded-xl overflow-hidden max-w-full">
+                        <canvas id="blur-bg" class="block max-h-80 max-w-full h-auto"></canvas>
+                        <canvas id="blur-fg" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+                    </div>`;
+                const bg = document.getElementById('blur-bg'), fg = document.getElementById('blur-fg');
+                bg.width = fg.width = img.naturalWidth; bg.height = fg.height = img.naturalHeight;
+                bg.getContext('2d').drawImage(img, 0, 0);
+                const fctx = fg.getContext('2d');
+                const draw = () => {
+                    fctx.clearRect(0, 0, fg.width, fg.height);
+                    fctx.fillStyle = 'rgba(99,102,241,0.35)'; fctx.strokeStyle = '#6366f1'; fctx.lineWidth = Math.max(2, fg.width / 250);
+                    state.boxes.forEach(b => { fctx.fillRect(b.x * fg.width, b.y * fg.height, b.w * fg.width, b.h * fg.height); fctx.strokeRect(b.x * fg.width, b.y * fg.height, b.w * fg.width, b.h * fg.height); });
+                };
+                let start = null;
+                fg.onmousedown = e => { const r = fg.getBoundingClientRect(); start = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; };
+                fg.onmouseup = e => {
+                    if (!start) return;
+                    const r = fg.getBoundingClientRect();
+                    const ex = (e.clientX - r.left) / r.width, ey = (e.clientY - r.top) / r.height;
+                    if (Math.abs(ex - start.x) > 0.01 && Math.abs(ey - start.y) > 0.01) {
+                        state.boxes.push({ x: Math.min(start.x, ex), y: Math.min(start.y, ey), w: Math.abs(ex - start.x), h: Math.abs(ey - start.y) });
+                        draw();
+                    }
+                    start = null;
+                };
+                document.getElementById('io-bl-clr').onclick = () => { state.boxes = []; draw(); };
+            }
+
+            function collectOpts(id) {
+                switch (id) {
+                    case 'compress-image': return { quality: document.getElementById('io-c-q')?.value, format: document.getElementById('io-c-fmt')?.value, maxWidth: document.getElementById('io-c-mw')?.value };
+                    case 'resize-image': return { mode: document.getElementById('io-r-mode')?.value, percent: document.getElementById('io-r-pct')?.value, width: document.getElementById('io-r-w')?.value, height: document.getElementById('io-r-h')?.value };
+                    case 'crop-image': return { cropBox: state.cropBox };
+                    case 'convert-to-jpg': return { quality: document.getElementById('io-tj-q')?.value, bgColor: document.getElementById('io-tj-bg')?.value };
+                    case 'convert-from-jpg': return { format: document.getElementById('io-fj-fmt')?.value };
+                    case 'photo-editor': return { brightness: document.getElementById('io-pe-br')?.value, contrast: document.getElementById('io-pe-co')?.value, saturation: document.getElementById('io-pe-sa')?.value, grayscale: document.getElementById('io-pe-gr')?.value, sepia: document.getElementById('io-pe-se')?.value, blur: document.getElementById('io-pe-bl')?.value, border: document.getElementById('io-pe-bd')?.value, text: document.getElementById('io-pe-tx')?.value };
+                    case 'upscale-image': return { factor: document.getElementById('io-up-f')?.value, sharpen: document.getElementById('io-up-sh')?.checked };
+                    case 'remove-bg': return { tolerance: document.getElementById('io-bg-tol')?.value, bgHex: document.getElementById('io-bg-hex')?.value?.trim() };
+                    case 'watermark-image': return { text: document.getElementById('io-wm-tx')?.value, position: document.getElementById('io-wm-pos')?.value, opacity: document.getElementById('io-wm-op')?.value };
+                    case 'meme-generator': return { topText: document.getElementById('io-mm-top')?.value, bottomText: document.getElementById('io-mm-bot')?.value, fontSize: document.getElementById('io-mm-fs')?.value };
+                    case 'rotate-image': return { angle: document.getElementById('io-rot-ang')?.value, onlyFilter: document.getElementById('io-rot-only')?.value, flipH: document.getElementById('io-rot-fl')?.checked };
+                    case 'html-to-image': return { html: document.getElementById('io-hi-html')?.value, format: document.getElementById('io-hi-fmt')?.value };
+                    case 'blur-face': return { boxes: state.boxes || [], style: document.getElementById('io-bl-style')?.value, strength: document.getElementById('io-bl-str')?.value };
+                    default: return {};
+                }
+            }
+
+            dropzone.onclick = () => fileInput.click();
+            fileInput.onchange = async () => {
+                if (activeTool?.multiple) selectedFiles.push(...Array.from(fileInput.files));
+                else selectedFiles = Array.from(fileInput.files).slice(0, 1);
+                renderFileList(); await onFilesChanged();
+            };
+            dropzone.ondragover = e => { e.preventDefault(); dropzone.classList.add('border-sky-500'); };
+            dropzone.ondragleave = () => dropzone.classList.remove('border-sky-500');
+            dropzone.ondrop = async e => {
+                e.preventDefault(); dropzone.classList.remove('border-sky-500');
+                const list = Array.from(e.dataTransfer.files || []);
+                if (!list.length) return;
+                if (activeTool?.multiple) selectedFiles.push(...list);
+                else selectedFiles = list.slice(0, 1);
+                renderFileList(); await onFilesChanged();
+            };
+
+            runBtn.onclick = async () => {
+                if (!activeTool) return;
+                resetUI();
+                if (selectedFiles.length < (activeTool.minFiles || 0)) {
+                    errorEl.textContent = `Please select at least ${activeTool.minFiles} image(s).`;
+                    errorEl.classList.remove('hidden'); return;
+                }
+                runBtn.disabled = true;
+                try {
+                    setProgress('Starting...', 10);
+                    const out = await engine.runTool(activeTool.id, selectedFiles, collectOpts(activeTool.id), setProgress);
+                    lastOutput = out;
+                    setProgress('Done!', 100);
+                    resultMeta.textContent = `${out.filename} • ${out.meta || engine.formatBytes(out.blob.size)}`;
+                    resultEl.classList.remove('hidden');
+                    if (out.previewUrl) { previewEl.src = out.previewUrl; previewEl.classList.remove('hidden'); }
+                } catch (err) {
+                    errorEl.textContent = err?.message || 'Processing failed.';
+                    errorEl.classList.remove('hidden');
+                } finally {
+                    runBtn.disabled = false;
+                }
+            };
+
+            document.getElementById('imodal-download').onclick = () => { if (lastOutput) engine.triggerDownload(lastOutput.blob, lastOutput.filename); };
+            document.getElementById('imodal-close').onclick = closeModal;
+            document.getElementById('imodal-reset').onclick = () => { if (activeTool) openModal(activeTool.id); };
+            modal.onclick = e => { if (e.target === modal) closeModal(); };
+            searchEl.oninput = renderGrid;
+
+            renderTabs(); renderGrid();
+        })();
+    </script>
+
+    <script type="module" src="assets/js/firebase-app.js"></script>
+    <script src="assets/js/shared-nav.js"></script>
+    <script src="assets/js/shared-footer.js"></script>
+    <script src="assets/js/global-search.js"></script>
+    <script type="module" src="assets/js/analytics-likes.js"></script>
+</body>
+</html>

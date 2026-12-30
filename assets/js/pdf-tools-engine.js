@@ -2,28 +2,70 @@
 // Powers all 31 PDF tools + custom multi-step workflows directly in the browser.
 (function () {
     const CDN = {
-        pdfLib: 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',
-        pdfjs: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+        pdfLib: [
+            'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js',
+            'https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js',
+            'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'
+        ],
+        pdfjs: [
+            'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+            'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js',
+            'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'
+        ],
         pdfjsWorker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
-        jszip: 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
-        jspdf: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
-        html2canvas: 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
-        xlsx: 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
-        mammoth: 'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',
-        pptxgen: 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js',
-        tesseract: 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'
+        jszip: [
+            'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
+            'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js',
+            'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'
+        ],
+        jspdf: [
+            'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+            'https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js',
+            'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'
+        ],
+        html2canvas: [
+            'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+            'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js',
+            'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'
+        ],
+        xlsx: [
+            'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+            'https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js',
+            'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'
+        ],
+        mammoth: [
+            'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',
+            'https://unpkg.com/mammoth@1.6.0/mammoth.browser.min.js',
+            'https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js'
+        ],
+        pptxgen: [
+            'https://unpkg.com/pptxgenjs@3.12.0/dist/pptxgen.bundle.js',
+            'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js'
+        ],
+        tesseract: [
+            'https://unpkg.com/tesseract.js@5/dist/tesseract.min.js',
+            'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'
+        ]
     };
 
     const loadedScripts = new Map();
 
-    function loadScript(url) {
+    function loadSingleScript(url) {
         if (loadedScripts.has(url)) return loadedScripts.get(url);
         const promise = new Promise((resolve, reject) => {
             const script = document.createElement('script');
             script.src = url;
             script.async = true;
-            script.onload = () => resolve();
+            script.crossOrigin = 'anonymous';
+            const timer = setTimeout(() => {
+                script.remove();
+                loadedScripts.delete(url);
+                reject(new Error(`Timeout loading library: ${url}`));
+            }, 15000);
+            script.onload = () => { clearTimeout(timer); resolve(); };
             script.onerror = () => {
+                clearTimeout(timer);
+                script.remove();
                 loadedScripts.delete(url);
                 reject(new Error(`Failed to load library: ${url}`));
             };
@@ -31,6 +73,77 @@
         });
         loadedScripts.set(url, promise);
         return promise;
+    }
+
+    async function loadScript(urlOrList) {
+        const urls = Array.isArray(urlOrList) ? urlOrList : [urlOrList];
+        let lastErr = null;
+        for (const url of urls) {
+            try {
+                await loadSingleScript(url);
+                return;
+            } catch (err) {
+                lastErr = err;
+            }
+        }
+        throw lastErr || new Error('Failed to load required library from all CDN mirrors.');
+    }
+
+    // Pure-JS zero-dependency JPEG -> PDF builder (fallback when all CDNs are unreachable)
+    function buildPdfFromJpegsPureJS(pages) {
+        const encoder = new TextEncoder();
+        const chunks = [];
+        let offset = 0;
+        const offsets = [0];
+
+        const pushStr = (s) => { const b = encoder.encode(s); chunks.push(b); offset += b.length; };
+        const pushBytes = (b) => { chunks.push(b); offset += b.length; };
+
+        pushStr('%PDF-1.3\n%\xFF\xFF\xFF\xFF\n');
+
+        const n = pages.length;
+        // Object layout:
+        // 1: Catalog, 2: Pages
+        // Per page i (0..n-1): imgObj = 3 + i*3, contentObj = 4 + i*3, pageObj = 5 + i*3
+        const pageObjIds = [];
+        for (let i = 0; i < n; i++) pageObjIds.push(5 + i * 3);
+
+        offsets.push(offset);
+        pushStr(`1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n`);
+
+        offsets.push(offset);
+        pushStr(`2 0 obj\n<< /Type /Pages /Kids [${pageObjIds.map(id => `${id} 0 R`).join(' ')}] /Count ${n} >>\nendobj\n`);
+
+        for (let i = 0; i < n; i++) {
+            const p = pages[i];
+            const imgId = 3 + i * 3;
+            const contentId = 4 + i * 3;
+            const pageId = 5 + i * 3;
+
+            // Image XObject (DCTDecode = JPEG)
+            offsets.push(offset);
+            pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.imgW} /Height ${p.imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpgBytes.length} >>\nstream\n`);
+            pushBytes(p.jpgBytes);
+            pushStr(`\nendstream\nendobj\n`);
+
+            // Page content stream
+            const contentStream = `q\n${p.drawW.toFixed(2)} 0 0 ${p.drawH.toFixed(2)} ${p.drawX.toFixed(2)} ${p.drawY.toFixed(2)} cm\n/Im0 Do\nQ\n`;
+            offsets.push(offset);
+            pushStr(`${contentId} 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
+
+            // Page dictionary
+            offsets.push(offset);
+            pushStr(`${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${p.pageW.toFixed(2)} ${p.pageH.toFixed(2)}] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contentId} 0 R >>\nendobj\n`);
+        }
+
+        const xrefOffset = offset;
+        const totalObjs = offsets.length;
+        pushStr(`xref\n0 ${totalObjs}\n0000000000 65535 f \n`);
+        for (let i = 1; i < totalObjs; i++) {
+            pushStr(`${String(offsets[i]).padStart(10, '0')} 00000 n \n`);
+        }
+        pushStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+        return new Blob(chunks, { type: 'application/pdf' });
     }
 
     async function ensurePDFLib() {
@@ -607,22 +720,21 @@
         return { blob: zipBlob, filename: `${stem}-jpg.zip`, meta: `${pdfDoc.numPages} JPG images packed in ZIP` };
     }
 
-    // ---- 12. JPG TO PDF ----
+    // ---- 12. JPG TO PDF (uses pdf-lib with pure-JS zero-CDN fallback!) ----
     async function imagesToPDF(files, opts, onProgress) {
-        const { PDFDocument } = await ensurePDFLib();
-        const doc = await PDFDocument.create();
         const pageSize = opts.pageSize || 'a4';
         const orientation = opts.orientation || 'portrait';
         const margin = parseFloat(opts.margin ?? 20);
         const filterMode = opts.filter || 'none';
+        const prepared = [];
 
         for (let i = 0; i < files.length; i++) {
-            onProgress?.(`Adding image ${i + 1}/${files.length}...`, ((i + 1) / files.length) * 90);
+            onProgress?.(`Preparing image ${i + 1}/${files.length}...`, ((i + 1) / files.length) * 80);
             const url = await blobToDataUrl(files[i]);
             const imgEl = await new Promise((resolve, reject) => {
                 const im = new Image();
                 im.onload = () => resolve(im);
-                im.onerror = reject;
+                im.onerror = () => reject(new Error(`Could not decode image: ${files[i].name}`));
                 im.src = url;
             });
 
@@ -635,24 +747,52 @@
             ctx.drawImage(imgEl, 0, 0);
             if (filterMode !== 'none') applyCanvasFilter(canvas, filterMode);
 
-            const jpgBytes = await fetch(canvas.toDataURL('image/jpeg', 0.9)).then(r => r.arrayBuffer());
-            const img = await doc.embedJpg(jpgBytes);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+            const base64 = dataUrl.split(',')[1];
+            const binary = atob(base64);
+            const jpgBytes = new Uint8Array(binary.length);
+            for (let b = 0; b < binary.length; b++) jpgBytes[b] = binary.charCodeAt(b);
 
             let pw = 595.28, ph = 841.89; // A4
             if (pageSize === 'letter') { pw = 612; ph = 792; }
-            if (pageSize === 'fit') { pw = img.width + margin * 2; ph = img.height + margin * 2; }
+            if (pageSize === 'fit') { pw = canvas.width + margin * 2; ph = canvas.height + margin * 2; }
             else if (orientation === 'landscape') { [pw, ph] = [ph, pw]; }
 
-            const page = doc.addPage([pw, ph]);
             const availW = Math.max(10, pw - margin * 2);
             const availH = Math.max(10, ph - margin * 2);
-            const ratio = Math.min(availW / img.width, availH / img.height);
-            const dw = img.width * ratio;
-            const dh = img.height * ratio;
-            page.drawImage(img, { x: (pw - dw) / 2, y: (ph - dh) / 2, width: dw, height: dh });
+            const ratio = Math.min(availW / canvas.width, availH / canvas.height);
+            const dw = canvas.width * ratio;
+            const dh = canvas.height * ratio;
+
+            prepared.push({
+                imgW: canvas.width,
+                imgH: canvas.height,
+                jpgBytes,
+                pageW: pw,
+                pageH: ph,
+                drawW: dw,
+                drawH: dh,
+                drawX: (pw - dw) / 2,
+                drawY: (ph - dh) / 2
+            });
         }
-        const out = await doc.save();
-        return { blob: new Blob([out], { type: 'application/pdf' }), filename: opts.outputName || 'images-diplomacampus.pdf', meta: `${files.length} image(s) converted to PDF` };
+
+        onProgress?.('Building PDF document...', 92);
+        try {
+            const { PDFDocument } = await ensurePDFLib();
+            const doc = await PDFDocument.create();
+            for (const p of prepared) {
+                const img = await doc.embedJpg(p.jpgBytes);
+                const page = doc.addPage([p.pageW, p.pageH]);
+                page.drawImage(img, { x: p.drawX, y: p.drawY, width: p.drawW, height: p.drawH });
+            }
+            const out = await doc.save();
+            return { blob: new Blob([out], { type: 'application/pdf' }), filename: opts.outputName || 'images-diplomacampus.pdf', meta: `${files.length} image(s) converted to PDF` };
+        } catch (_) {
+            // Zero-dependency offline fallback
+            const blob = buildPdfFromJpegsPureJS(prepared);
+            return { blob, filename: opts.outputName || 'images-diplomacampus.pdf', meta: `${files.length} image(s) converted to PDF (built-in offline engine)` };
+        }
     }
 
     // ---- 13. SIGN PDF ----

@@ -1,13 +1,13 @@
-﻿const CACHE_NAME = 'diploma-campus-cache-v1';
+﻿const CACHE_NAME = 'diploma-campus-cache-v2';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './resources.html',
   './tools.html',
+  './pdf-tools.html',
+  './image-tools.html',
   './colleges.html',
   './d2d.html',
-  './syllabus.html',
-  './pyqs.html',
   './assets/css/main.css',
   './assets/js/shared-nav.js',
   './assets/js/global-data.js',
@@ -40,14 +40,40 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  
-  // Skip non-http/https requests or analytics/third party cdns if failing
   if (!event.request.url.startsWith('http')) return;
 
+  const url = new URL(event.request.url);
+  const isSameOrigin = url.origin === self.location.origin;
+  const isDynamicPageOrScript = isSameOrigin && (
+    event.request.mode === 'navigate' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css')
+  );
+
+  // Network-first for HTML/JS/CSS so deploys always show up immediately without stale cache issues
+  if (isDynamicPageOrScript) {
+    event.respondWith(
+      fetch(event.request).then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+          const copy = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return networkResponse;
+      }).catch(() => {
+        return caches.match(event.request).then((cached) => {
+          if (cached) return cached;
+          if (event.request.mode === 'navigate') return caches.match('./index.html');
+        });
+      })
+    );
+    return;
+  }
+
+  // Cache-first with background refresh for images/static JSON
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       if (cachedResponse) {
-        // Return cache and update cache in background (stale-while-revalidate for local assets)
         fetch(event.request).then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, networkResponse.clone()));
@@ -65,12 +91,7 @@ self.addEventListener('fetch', (event) => {
           cache.put(event.request, responseToCache);
         });
         return networkResponse;
-      }).catch(() => {
-        // Fallback for HTML navigation requests if offline
-        if (event.request.mode === 'navigate') {
-          return caches.match('./index.html');
-        }
-      });
+      }).catch(() => {});
     })
   );
 });

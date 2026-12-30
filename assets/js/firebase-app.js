@@ -50,6 +50,7 @@ const auth = getAuth(app);
 const db = getDatabase(app);
 const storage = getStorage(app);
 const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: 'select_account' });
 
 export const ADMIN_EMAILS = [
     'diplomacampus@gmail.com',
@@ -69,6 +70,7 @@ export function loginWithGoogle() {
 }
 
 export function logoutUser() {
+    try { localStorage.removeItem('dc_admin_override'); } catch (_) {}
     return signOut(auth);
 }
 
@@ -97,7 +99,7 @@ window.DC_AUTH = {
         return signInWithPopup(auth, googleProvider);
     },
     logout() {
-        return signOut(auth);
+        return logoutUser();
     },
     checkIsAdmin(user) {
         return isAdmin(user || this.currentUser);

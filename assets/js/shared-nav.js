@@ -112,6 +112,7 @@
                         <span class="relative">D2D <span class="inline-block w-1.5 h-1.5 bg-amber-500 rounded-full animate-ping ml-0.5"></span></span>
                     </a>
                     <a href="test-series.html" class="px-2.5 py-1.5 rounded-xl hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50/70 dark:hover:bg-slate-800 transition ${currentPath === 'test-series.html' ? 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/70 font-bold border border-sky-100 dark:border-sky-900' : ''}">Mock Tests</a>
+                    <a href="pdf-tools.html" class="px-2.5 py-1.5 rounded-xl hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50/70 dark:hover:bg-slate-800 transition ${currentPath === 'pdf-tools.html' ? 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/70 font-bold border border-rose-200 dark:border-rose-900' : ''}">PDF Tools</a>
                     <a href="tools.html" class="px-2.5 py-1.5 rounded-xl hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50/70 dark:hover:bg-slate-800 transition ${currentPath === 'tools.html' ? 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/70 font-bold border border-sky-100 dark:border-sky-900' : ''}">Tools</a>
                     <a href="qna.html" class="px-2.5 py-1.5 rounded-xl hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50/70 dark:hover:bg-slate-800 transition ${currentPath === 'qna.html' || currentPath === 'QnA.html' ? 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/70 font-bold border border-sky-100 dark:border-sky-900' : ''}">Community</a>
                 </nav>
@@ -261,6 +262,10 @@
                 <a href="leaderboard.html" class="flex items-center justify-between px-3 py-2.5 rounded-xl transition ${currentPath === 'leaderboard.html' ? 'bg-amber-500 text-slate-950 font-bold shadow-md shadow-amber-500/20' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
                     <span class="flex items-center gap-3"><i class="fa-solid fa-trophy w-4 text-center text-xs text-amber-500"></i> <span>State Leaderboard</span></span>
                     <span class="text-[9px] bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-bold px-2 py-0.5 rounded-full">Live</span>
+                </a>
+                <a href="pdf-tools.html" class="flex items-center justify-between px-3 py-2.5 rounded-xl transition ${currentPath === 'pdf-tools.html' ? 'bg-rose-600 text-white font-bold shadow-md shadow-rose-500/20' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                    <span class="flex items-center gap-3"><i class="fa-solid fa-file-pdf w-4 text-center text-xs text-rose-500"></i> <span>All PDF Tools</span></span>
+                    <span class="text-[9px] bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-bold px-2 py-0.5 rounded-full">31+</span>
                 </a>
                 <a href="tools.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition ${currentPath === 'tools.html' ? 'bg-sky-600 text-white font-bold shadow-md shadow-sky-500/20' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
                     <i class="fa-solid fa-calculator w-4 text-center text-xs"></i> <span>Predictors & Tools</span>

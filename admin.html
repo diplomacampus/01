@@ -57,6 +57,7 @@
     <script src="assets/js/global-data.js"></script>
     <script src="assets/js/toast.js"></script>
     <script src="assets/js/admin-manager.js"></script>
+    <script src="assets/js/ai-alerts.js"></script>
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/main.css" />
@@ -1137,6 +1138,13 @@
               "Add Live Notice / Announcement",
               "Broadcast site-wide announcement ticker",
               `
+                        <div class="p-3 rounded-xl bg-indigo-950/50 border border-indigo-500/30 space-y-2 mb-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold text-indigo-300"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> AI Alert Assistant</span>
+                                <button type="button" id="btn-ai-draft-alert" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold transition">Auto-Draft</button>
+                            </div>
+                            <input type="text" id="f-ai-rough" placeholder="Paste rough note (e.g. pece 2026 admit card released tomorrow download link)..." class="w-full p-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white">
+                        </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-slate-400 mb-1">Topic / Badge Tag</label>
@@ -1181,6 +1189,28 @@
                   );
               },
             );
+            setTimeout(() => {
+              const draftBtn = document.getElementById("btn-ai-draft-alert");
+              if (draftBtn) {
+                draftBtn.onclick = () => {
+                  const rough =
+                    document.getElementById("f-ai-rough")?.value || "";
+                  if (!window.DC_AI_ALERTS) return;
+                  const draft = window.DC_AI_ALERTS.draftAnnouncement(rough);
+                  if (!draft) {
+                    if (window.showToast)
+                      window.showToast("Enter a rough note first!", "error");
+                    return;
+                  }
+                  document.getElementById("f-badge").value = draft.badge;
+                  document.getElementById("f-color").value = draft.badgeColor;
+                  document.getElementById("f-text").value = draft.text;
+                  document.getElementById("f-link").value = draft.link;
+                  if (window.showToast)
+                    window.showToast("AI draft ready to review!", "success");
+                };
+              }
+            }, 20);
           }
         });
 

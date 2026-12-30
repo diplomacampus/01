@@ -1,21 +1,21 @@
-// Diploma Campus PDF Suite - Complete Registry (31 Tools + Workflow Builder)
+// Diploma Campus DocStudio - Original PDF Utility Catalog (31 Utilities + Pipelines)
 window.DC_PDF_CATEGORIES = [
-    { id: 'all', label: 'All' },
-    { id: 'workflows', label: 'Workflows' },
-    { id: 'organize', label: 'Organize PDF' },
-    { id: 'optimize', label: 'Optimize PDF' },
-    { id: 'convert', label: 'Convert PDF' },
-    { id: 'edit', label: 'Edit PDF' },
-    { id: 'security', label: 'PDF Security' },
-    { id: 'intelligence', label: 'PDF Intelligence' }
+    { id: 'all', label: 'All Utilities' },
+    { id: 'workflows', label: 'Pipelines' },
+    { id: 'organize', label: 'Arrange' },
+    { id: 'optimize', label: 'Optimize' },
+    { id: 'convert', label: 'Convert' },
+    { id: 'edit', label: 'Markup & Edit' },
+    { id: 'security', label: 'Privacy & Lock' },
+    { id: 'intelligence', label: 'Smart Tools' }
 ];
 
 window.DC_PDF_TOOLS = [
     // Row 1
     {
         id: 'merge-pdf',
-        name: 'Merge PDF',
-        description: 'Combine PDFs in the order you want with the easiest PDF merger available.',
+        name: 'Combine PDFs',
+        description: 'Join multiple assignments, unit notes, or handouts into one neat PDF in your chosen sequence.',
         categories: ['organize', 'workflows'],
         icon: 'fa-object-group',
         iconBg: 'bg-rose-500',
@@ -23,13 +23,13 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: true,
         minFiles: 2,
-        outputLabel: 'merged.pdf',
+        outputLabel: 'combined.pdf',
         workflowSupported: false
     },
     {
         id: 'split-pdf',
-        name: 'Split PDF',
-        description: 'Separate one page or a whole set for easy conversion into independent PDF files.',
+        name: 'Extract & Split',
+        description: 'Break large chapters or question banks into individual PDFs or pull out just the pages you need.',
         categories: ['organize', 'workflows'],
         icon: 'fa-scissors',
         iconBg: 'bg-rose-500',
@@ -42,8 +42,8 @@ window.DC_PDF_TOOLS = [
     },
     {
         id: 'compress-pdf',
-        name: 'Compress PDF',
-        description: 'Reduce file size while optimizing for maximal PDF quality.',
+        name: 'Shrink PDF Size',
+        description: 'Trim heavy scans and portal uploads down to lighter files while keeping text clear for reading.',
         categories: ['optimize', 'workflows'],
         icon: 'fa-minimize',
         iconBg: 'bg-emerald-500',
@@ -51,13 +51,13 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'compressed.pdf',
+        outputLabel: 'smaller.pdf',
         workflowSupported: true
     },
     {
         id: 'pdf-to-word',
-        name: 'PDF to Word',
-        description: 'Convert your PDF files into editable DOC/DOCX documents right in your browser.',
+        name: 'PDF → Word Doc',
+        description: 'Pull text out of static PDFs into an editable Word document you can revise or reformat.',
         categories: ['convert'],
         icon: 'fa-file-word',
         iconBg: 'bg-blue-600',
@@ -65,13 +65,13 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'converted.docx',
+        outputLabel: 'document.doc',
         workflowSupported: false
     },
     {
         id: 'pdf-to-ppt',
-        name: 'PDF to PowerPoint',
-        description: 'Turn your PDF files into easy to edit PPTX slideshows.',
+        name: 'PDF → Slide Deck',
+        description: 'Turn seminar PDFs or printed lecture sheets into ready-to-present PowerPoint (.pptx) slides.',
         categories: ['convert'],
         icon: 'fa-file-powerpoint',
         iconBg: 'bg-orange-500',
@@ -79,13 +79,13 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'slides.pptx',
+        outputLabel: 'deck.pptx',
         workflowSupported: false
     },
     {
         id: 'pdf-to-excel',
-        name: 'PDF to Excel',
-        description: 'Pull data straight from PDFs into Excel spreadsheets (.xlsx) in seconds.',
+        name: 'PDF → Spreadsheet',
+        description: 'Extract schedules, marks lists, and tabular rows from PDFs straight into an Excel (.xlsx) sheet.',
         categories: ['convert'],
         icon: 'fa-file-excel',
         iconBg: 'bg-emerald-600',
@@ -93,15 +93,15 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'extracted.xlsx',
+        outputLabel: 'table.xlsx',
         workflowSupported: false
     },
 
     // Row 2
     {
         id: 'word-to-pdf',
-        name: 'Word to PDF',
-        description: 'Make DOCX files easy to read and share by converting them to PDF.',
+        name: 'Word → PDF',
+        description: 'Lock in the look of your DOCX reports, resumes, and lab manuals as a shareable PDF.',
         categories: ['convert'],
         icon: 'fa-file-word',
         iconBg: 'bg-sky-600',
@@ -109,13 +109,13 @@ window.DC_PDF_TOOLS = [
         accept: '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'word.pdf',
+        outputLabel: 'report.pdf',
         workflowSupported: false
     },
     {
         id: 'ppt-to-pdf',
-        name: 'PowerPoint to PDF',
-        description: 'Make PPTX slideshows easy to view by converting them to PDF.',
+        name: 'Slides → PDF',
+        description: 'Export PowerPoint (.pptx) slide decks into clean handout PDFs that open on any phone.',
         categories: ['convert'],
         icon: 'fa-file-powerpoint',
         iconBg: 'bg-amber-600',
@@ -123,13 +123,13 @@ window.DC_PDF_TOOLS = [
         accept: '.pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'presentation.pdf',
+        outputLabel: 'handout.pdf',
         workflowSupported: false
     },
     {
         id: 'excel-to-pdf',
-        name: 'Excel to PDF',
-        description: 'Make EXCEL/CSV spreadsheets easy to read by converting them to PDF.',
+        name: 'Sheet → PDF',
+        description: 'Print-ready conversion for XLSX, XLS, and CSV tables into crisp landscape PDF pages.',
         categories: ['convert'],
         icon: 'fa-file-excel',
         iconBg: 'bg-green-600',
@@ -137,13 +137,13 @@ window.DC_PDF_TOOLS = [
         accept: '.xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'spreadsheet.pdf',
+        outputLabel: 'sheet.pdf',
         workflowSupported: false
     },
     {
         id: 'edit-pdf',
-        name: 'Edit PDF',
-        description: 'Add text, images, shapes or freehand annotations to a PDF document.',
+        name: 'Annotate & Markup',
+        description: 'Sketch notes, highlight key answers, or stamp custom text directly on any PDF page.',
         categories: ['edit'],
         icon: 'fa-pen-to-square',
         iconBg: 'bg-fuchsia-600',
@@ -151,13 +151,13 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'edited.pdf',
+        outputLabel: 'annotated.pdf',
         workflowSupported: false
     },
     {
         id: 'pdf-to-jpg',
-        name: 'PDF to JPG',
-        description: 'Convert each PDF page into a JPG image and download individually or as ZIP.',
+        name: 'PDF → Images',
+        description: 'Save each PDF page as a sharp JPG picture for WhatsApp sharing or quick slide embeds.',
         categories: ['convert', 'workflows'],
         icon: 'fa-file-image',
         iconBg: 'bg-amber-500',
@@ -170,8 +170,8 @@ window.DC_PDF_TOOLS = [
     },
     {
         id: 'jpg-to-pdf',
-        name: 'JPG to PDF',
-        description: 'Convert JPG/PNG/WebP images to PDF in seconds with orientation and margins.',
+        name: 'Photos → PDF',
+        description: 'Bundle whiteboard snaps, screenshots, and JPG/PNG sheets into a single formatted PDF.',
         categories: ['convert', 'workflows'],
         icon: 'fa-images',
         iconBg: 'bg-yellow-500',
@@ -179,15 +179,15 @@ window.DC_PDF_TOOLS = [
         accept: 'image/*,.jpg,.jpeg,.png,.webp',
         multiple: true,
         minFiles: 1,
-        outputLabel: 'images.pdf',
+        outputLabel: 'photos.pdf',
         workflowSupported: false
     },
 
     // Row 3
     {
         id: 'sign-pdf',
-        name: 'Sign PDF',
-        description: 'Draw, type, or upload your electronic signature and place it on any PDF page.',
+        name: 'Digital Signature',
+        description: 'Draw by hand, type your name, or upload a sign image and stamp it cleanly onto forms.',
         categories: ['security', 'edit'],
         icon: 'fa-signature',
         iconBg: 'bg-blue-700',
@@ -200,8 +200,8 @@ window.DC_PDF_TOOLS = [
     },
     {
         id: 'watermark',
-        name: 'Watermark',
-        description: 'Stamp text over your PDF in seconds. Choose typography, transparency, angle and position.',
+        name: 'Brand Watermark',
+        description: 'Add subtle diagonal or tiled text stamps across pages to credit notes or mark drafts.',
         categories: ['edit', 'security', 'workflows'],
         icon: 'fa-stamp',
         iconBg: 'bg-purple-600',
@@ -209,13 +209,13 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'watermarked.pdf',
+        outputLabel: 'stamped.pdf',
         workflowSupported: true
     },
     {
         id: 'rotate-pdf',
-        name: 'Rotate PDF',
-        description: 'Rotate your PDF pages 90°, 180°, or 270° with instant visual preview.',
+        name: 'Turn Pages',
+        description: 'Fix sideways or upside-down scans by turning selected pages or the whole file 90°–270°.',
         categories: ['organize', 'edit', 'workflows'],
         icon: 'fa-rotate-right',
         iconBg: 'bg-violet-600',
@@ -223,13 +223,13 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'rotated.pdf',
+        outputLabel: 'turned.pdf',
         workflowSupported: true
     },
     {
         id: 'html-to-pdf',
-        name: 'HTML to PDF',
-        description: 'Convert HTML/CSS markup or rich notes to PDF with live preview.',
+        name: 'Markup → PDF',
+        description: 'Paste HTML/CSS snippets or plain study notes and export them as a styled PDF sheet.',
         categories: ['convert'],
         icon: 'fa-code',
         iconBg: 'bg-amber-500',
@@ -237,13 +237,13 @@ window.DC_PDF_TOOLS = [
         accept: '.html,.htm,.txt,text/html,text/plain',
         multiple: false,
         minFiles: 0,
-        outputLabel: 'webpage.pdf',
+        outputLabel: 'notes.pdf',
         workflowSupported: false
     },
     {
         id: 'unlock-pdf',
-        name: 'Unlock PDF',
-        description: 'Remove password protection from your authorized PDF file for easy viewing.',
+        name: 'Remove Passcode',
+        description: 'Enter the password you already have to save an unlocked copy for faster offline access.',
         categories: ['security'],
         icon: 'fa-lock-open',
         iconBg: 'bg-slate-700',
@@ -251,13 +251,13 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'unlocked.pdf',
+        outputLabel: 'open-copy.pdf',
         workflowSupported: false
     },
     {
         id: 'protect-pdf',
-        name: 'Protect PDF',
-        description: 'Encrypt PDF files with a password to prevent unauthorized opening.',
+        name: 'Lock with Password',
+        description: 'Protect private marksheets or ID documents behind an open password before sharing.',
         categories: ['security', 'workflows'],
         icon: 'fa-lock',
         iconBg: 'bg-indigo-700',
@@ -265,15 +265,15 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'protected.pdf',
+        outputLabel: 'locked.pdf',
         workflowSupported: false
     },
 
     // Row 4
     {
         id: 'organize-pdf',
-        name: 'Organize PDF',
-        description: 'Sort, reorder, duplicate, rotate, or delete pages from your PDF document.',
+        name: 'Rearrange Pages',
+        description: 'Preview every page as a tile, shift order, duplicate, spin, or drop unwanted sheets.',
         categories: ['organize', 'workflows'],
         icon: 'fa-table-cells-large',
         iconBg: 'bg-orange-600',
@@ -281,13 +281,13 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'organized.pdf',
+        outputLabel: 'rearranged.pdf',
         workflowSupported: false
     },
     {
         id: 'pdf-to-pdfa',
-        name: 'PDF to PDF/A',
-        description: 'Prepare your PDF for long-term archiving with PDF/A-1b XMP metadata tagging.',
+        name: 'Archive Format',
+        description: 'Tag documents with long-term archival PDF/A-1b metadata for cleaner record keeping.',
         categories: ['convert', 'optimize'],
         icon: 'fa-box-archive',
         iconBg: 'bg-blue-800',
@@ -295,13 +295,13 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'archive-pdfa.pdf',
+        outputLabel: 'archived.pdf',
         workflowSupported: true
     },
     {
         id: 'repair-pdf',
-        name: 'Repair PDF',
-        description: 'Rebuild damaged XRef structures and recover readable pages from corrupt PDFs.',
+        name: 'Fix Broken PDF',
+        description: 'Rebuild damaged file structure or rescue readable pages from glitchy downloads.',
         categories: ['optimize'],
         icon: 'fa-screwdriver-wrench',
         iconBg: 'bg-lime-600',
@@ -309,13 +309,13 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'repaired.pdf',
+        outputLabel: 'fixed.pdf',
         workflowSupported: false
     },
     {
         id: 'page-numbers',
-        name: 'Page numbers',
-        description: 'Add customizable page numbers with position, format, font size, and start index.',
+        name: 'Number Pages',
+        description: 'Stamp clean sequential page labels along the header or footer of every sheet.',
         categories: ['edit', 'workflows'],
         icon: 'fa-list-ol',
         iconBg: 'bg-pink-600',
@@ -328,8 +328,8 @@ window.DC_PDF_TOOLS = [
     },
     {
         id: 'scan-to-pdf',
-        name: 'Scan to PDF',
-        description: 'Capture document photos from your camera or device with B&W/grayscale scan filters.',
+        name: 'Camera Scanner',
+        description: 'Snap notebook pages with your camera, boost contrast, and compile a crisp study PDF.',
         categories: ['organize', 'convert'],
         icon: 'fa-camera',
         iconBg: 'bg-red-500',
@@ -337,13 +337,13 @@ window.DC_PDF_TOOLS = [
         accept: 'image/*,.jpg,.jpeg,.png',
         multiple: true,
         minFiles: 0,
-        outputLabel: 'scanned.pdf',
+        outputLabel: 'scan.pdf',
         workflowSupported: false
     },
     {
         id: 'ocr-pdf',
-        name: 'OCR PDF',
-        description: 'Recognize text from scanned PDFs and images using client-side Tesseract OCR.',
+        name: 'Text Reader (OCR)',
+        description: 'Read printed English or Hindi words off scanned sheets and photos into copyable text.',
         categories: ['optimize', 'intelligence'],
         icon: 'fa-font',
         iconBg: 'bg-emerald-500',
@@ -351,15 +351,15 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,image/*,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'ocr-text.txt',
+        outputLabel: 'extracted-text.txt',
         workflowSupported: false
     },
 
     // Row 5
     {
         id: 'compare-pdf',
-        name: 'Compare PDF',
-        description: 'Side-by-side comparison with visual pixel difference highlight and text diff.',
+        name: 'Spot Differences',
+        description: 'Stack two PDF versions to highlight changed pixels in red and list added or removed lines.',
         categories: ['security', 'intelligence'],
         icon: 'fa-code-compare',
         iconBg: 'bg-sky-700',
@@ -367,13 +367,13 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: true,
         minFiles: 2,
-        outputLabel: 'comparison-diff.png',
+        outputLabel: 'diff-check.png',
         workflowSupported: false
     },
     {
         id: 'redact-pdf',
-        name: 'Redact PDF',
-        description: 'Draw redaction boxes and permanently flatten pages to remove sensitive content.',
+        name: 'Hide Private Info',
+        description: 'Black out roll numbers, phone digits, or sensitive lines and flatten the page permanently.',
         categories: ['security', 'edit'],
         icon: 'fa-eraser',
         iconBg: 'bg-slate-800',
@@ -381,13 +381,13 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'redacted.pdf',
+        outputLabel: 'masked.pdf',
         workflowSupported: false
     },
     {
         id: 'crop-pdf',
-        name: 'Crop PDF',
-        description: 'Trim margins or crop specific areas on a single page or the whole document.',
+        name: 'Trim Margins',
+        description: 'Cut extra white borders or unwanted edges uniformly across selected pages or the entire file.',
         categories: ['edit', 'organize'],
         icon: 'fa-crop-simple',
         iconBg: 'bg-rose-600',
@@ -395,13 +395,13 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'cropped.pdf',
+        outputLabel: 'trimmed.pdf',
         workflowSupported: true
     },
     {
         id: 'pdf-forms',
-        name: 'PDF Forms',
-        description: 'Fill existing interactive PDF forms or add new text fields and checkboxes.',
+        name: 'Fillable Forms',
+        description: 'Complete existing interactive form boxes or insert fresh text inputs and checkboxes.',
         categories: ['edit'],
         badge: 'New',
         icon: 'fa-square-check',
@@ -410,13 +410,13 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'form-filled.pdf',
+        outputLabel: 'filled-form.pdf',
         workflowSupported: false
     },
     {
         id: 'ai-summarizer',
-        name: 'AI Summarizer',
-        description: 'Generate concise summaries, key bullet points, and keyword highlights from PDFs.',
+        name: 'Quick Notes Digest',
+        description: 'Condense long chapters into bulleted takeaways, top keywords, and reading time estimates.',
         categories: ['intelligence'],
         badge: 'New',
         icon: 'fa-wand-magic-sparkles',
@@ -425,13 +425,13 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'summary.txt',
+        outputLabel: 'digest.txt',
         workflowSupported: false
     },
     {
         id: 'translate-pdf',
-        name: 'Translate PDF',
-        description: 'Extract and translate PDF text between Hindi, English, and major languages.',
+        name: 'Language Translate',
+        description: 'Translate readable PDF passages between English, Hindi, Bengali, and other languages.',
         categories: ['intelligence', 'convert'],
         badge: 'New',
         icon: 'fa-language',
@@ -447,8 +447,8 @@ window.DC_PDF_TOOLS = [
     // Row 6
     {
         id: 'pdf-to-markdown',
-        name: 'PDF to Markdown',
-        description: 'Convert PDFs into clean Markdown (.md) preserving headings, lists, and page breaks.',
+        name: 'PDF → Markdown',
+        description: 'Export structured headings, lists, and page breaks into clean .md text for notes apps.',
         categories: ['convert', 'intelligence'],
         badge: 'New',
         icon: 'fa-brands fa-markdown',
@@ -457,7 +457,7 @@ window.DC_PDF_TOOLS = [
         accept: '.pdf,application/pdf',
         multiple: false,
         minFiles: 1,
-        outputLabel: 'document.md',
+        outputLabel: 'notes.md',
         workflowSupported: false
     }
 ];

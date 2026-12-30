@@ -112,19 +112,48 @@
                         <span class="relative">D2D <span class="inline-block w-1.5 h-1.5 bg-amber-500 rounded-full animate-ping ml-0.5"></span></span>
                     </a>
                     <a href="test-series.html" class="px-2.5 py-1.5 rounded-xl hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50/70 dark:hover:bg-slate-800 transition ${currentPath === 'test-series.html' ? 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/70 font-bold border border-sky-100 dark:border-sky-900' : ''}">Mock Tests</a>
-                    <a href="pdf-tools.html" class="px-2.5 py-1.5 rounded-xl hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50/70 dark:hover:bg-slate-800 transition ${currentPath === 'pdf-tools.html' ? 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/70 font-bold border border-rose-200 dark:border-rose-900' : ''}">PDF Tools</a>
-                    <a href="image-tools.html" class="px-2.5 py-1.5 rounded-xl hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50/70 dark:hover:bg-slate-800 transition ${currentPath === 'image-tools.html' ? 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/70 font-bold border border-sky-200 dark:border-sky-900' : ''}">Image Tools</a>
-                    <a href="tools.html" class="px-2.5 py-1.5 rounded-xl hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50/70 dark:hover:bg-slate-800 transition ${currentPath === 'tools.html' ? 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/70 font-bold border border-sky-100 dark:border-sky-900' : ''}">Tools</a>
+                    <!-- Tools Interactive Dropdown (PDF + Image + Academic) -->
+                    <div class="relative group">
+                        <a href="tools.html" class="px-2.5 py-1.5 rounded-xl hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50/70 dark:hover:bg-slate-800 transition flex items-center gap-1 ${currentPath === 'tools.html' || currentPath === 'pdf-tools.html' || currentPath === 'image-tools.html' ? 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/70 font-bold border border-sky-100 dark:border-sky-900' : ''}">
+                            <span>Tools</span>
+                            <i class="fa-solid fa-chevron-down text-[9px] opacity-70 group-hover:rotate-180 transition-transform duration-200"></i>
+                        </a>
+                        <div class="absolute right-0 lg:left-0 top-full pt-2 w-72 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none group-hover:pointer-events-auto">
+                            <div class="p-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-900/10 space-y-1">
+                                <a href="pdf-tools.html" class="flex items-center gap-3 px-2.5 py-2.5 rounded-xl text-xs font-semibold hover:bg-rose-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-rose-600 dark:hover:text-rose-400 transition">
+                                    <span class="w-8 h-8 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-file-pdf"></i></span>
+                                    <div class="min-w-0">
+                                        <div class="font-bold flex items-center gap-1.5">Campus DocStudio <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400">31+</span></div>
+                                        <div class="text-[10px] text-slate-400 font-normal truncate">Combine, shrink, convert, sign &amp; OCR PDFs</div>
+                                    </div>
+                                </a>
+                                <a href="image-tools.html" class="flex items-center gap-3 px-2.5 py-2.5 rounded-xl text-xs font-semibold hover:bg-sky-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400 transition">
+                                    <span class="w-8 h-8 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-images"></i></span>
+                                    <div class="min-w-0">
+                                        <div class="font-bold flex items-center gap-1.5">Campus PixelLab <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400">13+</span></div>
+                                        <div class="text-[10px] text-slate-400 font-normal truncate">Resize, crop, erase backdrop &amp; blur photos</div>
+                                    </div>
+                                </a>
+                                <a href="tools.html" class="flex items-center gap-3 px-2.5 py-2.5 rounded-xl text-xs font-semibold hover:bg-indigo-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+                                    <span class="w-8 h-8 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-calculator"></i></span>
+                                    <div class="min-w-0">
+                                        <div class="font-bold">Predictors &amp; Calculators</div>
+                                        <div class="text-[10px] text-slate-400 font-normal truncate">PECE, BIT Sindri D2D, CGPA &amp; attendance</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                     <a href="qna.html" class="px-2.5 py-1.5 rounded-xl hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50/70 dark:hover:bg-slate-800 transition ${currentPath === 'qna.html' || currentPath === 'QnA.html' ? 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/70 font-bold border border-sky-100 dark:border-sky-900' : ''}">Community</a>
                 </nav>
 
                 <!-- Action Controls (Responsive & Optimized) -->
                 <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                     
-                    <!-- Search Button: Icon on mobile, Pill with text on tablet/desktop -->
-                    <button id="dc-nav-search-btn" title="Search Diploma Campus" class="h-8.5 w-8.5 sm:h-9 sm:w-auto flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition shadow-xs">
+                    <!-- Search Button: Icon on mobile/laptop, Pill with text on xl+ screens -->
+                    <button id="dc-nav-search-btn" title="Search Diploma Campus" class="h-9 w-9 xl:w-auto flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 xl:px-3 py-1.5 rounded-xl text-xs font-medium transition shadow-xs">
                         <i class="fa-solid fa-magnifying-glass text-sky-600 dark:text-sky-400 text-xs sm:text-sm"></i>
-                        <span class="hidden md:inline">Search...</span>
+                        <span class="hidden xl:inline">Search...</span>
                     </button>
 
                     <!-- Share Button (Visible on sm+ screens) -->
@@ -468,7 +497,7 @@
             adminNavBtn = document.createElement('a');
             adminNavBtn.id = 'dc-nav-admin-btn';
             adminNavBtn.href = 'admin.html';
-            adminNavBtn.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/30 text-xs font-bold hover:bg-rose-600 hover:text-white transition shadow-sm';
+            adminNavBtn.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/30 text-xs font-bold hover:bg-rose-600 hover:text-white transition shadow-sm shrink-0';
             adminNavBtn.innerHTML = '<i class="fa-solid fa-shield-halved"></i> <span>Admin</span>';
             loginBtn.parentNode.insertBefore(adminNavBtn, loginBtn);
         }
